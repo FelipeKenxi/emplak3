@@ -53,5 +53,11 @@ void main() {
       expect(latex, contains(r'\sqrt'));
       expect(latex, contains('^{1}'));
     });
+
+    test('exibe divisão com barra em vez de fração', () {
+      final latex = EquationEngine.tryBuildLatex('1 / 2', '3 / 6');
+
+      expect(latex, '1 / 2 = 3 / 6');
+    });
   });
 }

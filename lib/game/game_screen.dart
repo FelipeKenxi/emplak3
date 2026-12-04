@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -31,21 +32,20 @@ class _GameScreenState extends ConsumerState<GameScreen>
   late Future<void> _initFuture;
   final List<_PlacedToken> _leftTokens = [];
   final List<_PlacedToken> _rightTokens = [];
-
-  int _leftCursorIndex = 0;
-  int _rightCursorIndex = 0;
+  final List<_OperatorPlacement> _operatorHistory = [];
 
   late GamePuzzle _puzzle;
   Timer? _autoAdvanceTimer;
+  Timer? _verifyCooldownTimer;
   GameDifficulty get _difficulty => widget.difficulty;
-  bool _leftSideSelected = true;
   String? _feedback;
   bool _feedbackIsSuccess = false;
+  bool? _lastVerifyWasCorrect;
+  bool _isVerifyCoolingDown = false;
   bool _isTransitioningPuzzle = false;
 
   late final AnimationController _fadeInController;
   late final AnimationController _fadeOutController;
-  late final List<Animation<double>> _tileFadeInAnimations;
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
@@ -64,15 +64,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
       value: 1.0,
     );
 
-    _tileFadeInAnimations = List.generate(4, (index) {
-      final start = index * 0.2;
-      final end = (start + 0.4).clamp(0.0, 1.0);
-      return CurvedAnimation(
-        parent: _fadeInController,
-        curve: Interval(start, end, curve: Curves.easeOutCubic),
-      );
-    });
-
     _initFuture = _initializeDeck();
   }
 
@@ -86,6 +77,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
       _deck = PuzzleDeck();
     }
     _puzzle = _deck.next();
+    _initializeNumbers();
     if (mounted) {
       _fadeInController.forward(from: 0.0);
       await _checkFirstTimeHelp();
@@ -108,83 +100,73 @@ class _GameScreenState extends ConsumerState<GameScreen>
     }
   }
 
-  List<_PlacedToken> get _activeTokens =>
-      _leftSideSelected ? _leftTokens : _rightTokens;
-
-  int get _activeCursorIndex {
-    final raw = _leftSideSelected ? _leftCursorIndex : _rightCursorIndex;
-    return raw.clamp(0, _activeTokens.length);
-  }
-
-  void _setActiveCursorIndex(int index) {
-    final clamped = index.clamp(0, _activeTokens.length);
-    if (_leftSideSelected) {
-      _leftCursorIndex = clamped;
-    } else {
-      _rightCursorIndex = clamped;
+  String _expressionFor(List<_PlacedToken> tokens) {
+    final expression = StringBuffer();
+    for (var index = 0; index < tokens.length; index++) {
+      final token = tokens[index];
+      if (index > 0 && token.isNumber && tokens[index - 1].isNumber) {
+        expression.write(' ');
+      }
+      expression.write(token.text);
     }
-  }
 
-  String _expressionFor(List<_PlacedToken> tokens) =>
-      tokens.map((token) => token.text).join(' ');
+    return expression.toString();
+  }
 
   String get _leftExpression => _expressionFor(_leftTokens);
   String get _rightExpression => _expressionFor(_rightTokens);
 
-  bool _isNumberUsed(int index) => [
-        ..._leftTokens,
-        ..._rightTokens,
-      ].any((token) => token.numberIndex == index);
-
-  void _appendOperator(String operator) {
-    if (_isTransitioningPuzzle) return;
-    _cancelAutoAdvance();
-    setState(() {
-      final insertIndex = _activeCursorIndex;
-      _activeTokens.insert(insertIndex, _PlacedToken(operator));
-      _setActiveCursorIndex(insertIndex + 1);
-      _feedback = null;
-    });
+  void _initializeNumbers() {
+    _leftTokens
+      ..clear()
+      ..addAll(
+        _puzzle.numbers
+            .take(_puzzle.leftNumberCount)
+            .map((number) => _PlacedToken(number.toString(), isNumber: true)),
+      );
+    _rightTokens
+      ..clear()
+      ..addAll(
+        _puzzle.numbers
+            .skip(_puzzle.leftNumberCount)
+            .map((number) => _PlacedToken(number.toString(), isNumber: true)),
+      );
+    _operatorHistory.clear();
   }
 
-  void _appendNumber(int index) {
-    if (_isTransitioningPuzzle || _isNumberUsed(index)) return;
+  void _insertOperator(
+    String operator, {
+    required bool isLeft,
+    required int index,
+  }) {
+    if (_isTransitioningPuzzle) return;
     _cancelAutoAdvance();
+    final token = _PlacedToken(operator);
     setState(() {
-      final insertIndex = _activeCursorIndex;
-      _activeTokens.insert(
-        insertIndex,
-        _PlacedToken(_puzzle.numbers[index].toString(), numberIndex: index),
-      );
-      _setActiveCursorIndex(insertIndex + 1);
+      final tokens = isLeft ? _leftTokens : _rightTokens;
+      tokens.insert(index.clamp(0, tokens.length), token);
+      _operatorHistory.add(_OperatorPlacement(token, isLeft: isLeft));
       _feedback = null;
+      _feedbackIsSuccess = false;
     });
   }
 
   void _removeLastToken() {
-    if (_isTransitioningPuzzle || _activeTokens.isEmpty) return;
+    if (_isTransitioningPuzzle || _operatorHistory.isEmpty) return;
     _cancelAutoAdvance();
     setState(() {
-      final cursor = _activeCursorIndex;
-      if (cursor > 0) {
-        _activeTokens.removeAt(cursor - 1);
-        _setActiveCursorIndex(cursor - 1);
-      } else {
-        _activeTokens.removeAt(0);
-        _setActiveCursorIndex(0);
-      }
+      final placement = _operatorHistory.removeLast();
+      (placement.isLeft ? _leftTokens : _rightTokens).remove(placement.token);
       _feedback = null;
+      _feedbackIsSuccess = false;
     });
   }
 
   void _clearExpressions() {
-    _cancelAutoAdvance();
-    _leftTokens.clear();
-    _rightTokens.clear();
-    _leftCursorIndex = 0;
-    _rightCursorIndex = 0;
+    _initializeNumbers();
     _feedback = null;
     _feedbackIsSuccess = false;
+    _lastVerifyWasCorrect = null;
   }
 
   Future<void> _nextPuzzleAnimated() async {
@@ -203,7 +185,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
     setState(() {
       _puzzle = _deck.next();
       _clearExpressions();
-      _leftSideSelected = true;
       _isTransitioningPuzzle = false;
     });
 
@@ -212,25 +193,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
   }
 
   void _verify() {
-    if (_isTransitioningPuzzle) return;
+    if (_isTransitioningPuzzle || _isVerifyCoolingDown) return;
     _cancelAutoAdvance();
-    final usedIndexes = <int>{
-      ..._leftTokens
-          .where((token) => token.numberIndex != null)
-          .map((token) => token.numberIndex!),
-      ..._rightTokens
-          .where((token) => token.numberIndex != null)
-          .map((token) => token.numberIndex!),
-    };
-
-    if (usedIndexes.length != _puzzle.numbers.length) {
-      setState(() {
-        _feedback = _l10n.useAllFourNumbers;
-        _feedbackIsSuccess = false;
-      });
-      return;
-    }
-
     final result = EquationEngine.validate(
       left: _leftExpression,
       right: _rightExpression,
@@ -242,6 +206,15 @@ class _GameScreenState extends ConsumerState<GameScreen>
     setState(() {
       _feedback = result.message;
       _feedbackIsSuccess = result.isCorrect;
+      _lastVerifyWasCorrect = result.isCorrect;
+      _isVerifyCoolingDown = true;
+    });
+    _verifyCooldownTimer = Timer(const Duration(seconds: 3), () {
+      if (!mounted) return;
+      setState(() {
+        _isVerifyCoolingDown = false;
+        _lastVerifyWasCorrect = null;
+      });
     });
     if (result.isCorrect) {
       final verifiedPuzzle = _puzzle;
@@ -253,13 +226,15 @@ class _GameScreenState extends ConsumerState<GameScreen>
             numbers: verifiedPuzzle.numbers,
             difficulty: _difficulty,
             expression: '$_leftExpression = $_rightExpression',
-            latex: result.latex ?? _latexPreview,
+            latex:
+                result.latex ??
+                _latexPreview ??
+                '$_leftExpression = $_rightExpression',
           )
           .catchError((_) {
             if (!mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(_l10n.saveSolutionError)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(_l10n.saveSolutionError)));
           });
 
       _autoAdvanceTimer = Timer(const Duration(milliseconds: 2800), () {
@@ -280,6 +255,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
   @override
   void dispose() {
     _cancelAutoAdvance();
+    _verifyCooldownTimer?.cancel();
     _fadeInController.dispose();
     _fadeOutController.dispose();
     super.dispose();
@@ -303,16 +279,16 @@ class _GameScreenState extends ConsumerState<GameScreen>
   }
 
   String _operatorLabel(String operator) => switch (operator) {
-        '*' => '×',
-        '/' => '÷',
-        '**' => 'xʸ',
-        '|' => '|  |',
-        '⌊' => '⌊',
-        '⌋' => '⌋',
-        '⌈' => '⌈',
-        '⌉' => '⌉',
-        _ => operator,
-      };
+    '*' => '×',
+    '/' => '÷',
+    '**' => 'xʸ',
+    '|' => '|  |',
+    '⌊' => '⌊',
+    '⌋' => '⌋',
+    '⌈' => '⌈',
+    '⌉' => '⌉',
+    _ => operator,
+  };
 
   String _draftLatex(List<_PlacedToken> tokens) {
     if (tokens.isEmpty) return r'\square';
@@ -344,7 +320,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
           latex.write(r'\times ');
           break;
         case '/':
-          latex.write(r'\div ');
+          latex.write('/ ');
           break;
         case '|':
           if (moduleIsOpen) {
@@ -376,19 +352,22 @@ class _GameScreenState extends ConsumerState<GameScreen>
     return latex.toString();
   }
 
-  String get _latexPreview =>
-      EquationEngine.tryBuildLatex(
-        _leftExpression,
-        _rightExpression,
-        l10n: _l10n,
-      ) ??
-      '${_draftLatex(_leftTokens)} = ${_draftLatex(_rightTokens)}';
+  String? get _latexPreview {
+    if (_operatorHistory.isEmpty) return null;
+    return EquationEngine.tryBuildLatex(
+          _leftExpression,
+          _rightExpression,
+          l10n: _l10n,
+        ) ??
+        '${_draftLatex(_leftTokens)} = ${_draftLatex(_rightTokens)}';
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final l10n = _l10n;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: IconButton(
           tooltip: l10n.backToDifficulties,
@@ -421,73 +400,71 @@ class _GameScreenState extends ConsumerState<GameScreen>
               ),
             );
           }
+
           return LayoutBuilder(
             builder: (context, constraints) {
-              final maxContentWidth =
-                  constraints.maxWidth > 720 ? 680.0 : 560.0;
+              final maxContentWidth = constraints.maxWidth > 900
+                  ? 840.0
+                  : 680.0;
+
               return Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: maxContentWidth),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(child: _buildFormulaBoard(colors)),
-                            const SizedBox(width: 8),
-                            _buildEquationActions(),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        _buildFormulaPreview(colors),
-                        const SizedBox(height: 12),
-                        _buildNumberTiles(colors),
-                        const SizedBox(height: 12),
-                        _buildOperatorPalette(colors),
-                        const SizedBox(height: 12),
-                        if (_feedback != null) ...[
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 220),
-                            child: Container(
-                              key: ValueKey('$_feedback|$_feedbackIsSuccess'),
-                              padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                color: _feedbackIsSuccess
-                                    ? colors.primaryContainer
-                                    : colors.errorContainer,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(
-                                    _feedbackIsSuccess
-                                        ? Icons.check_circle
-                                        : Icons.info_outline,
-                                    color: _feedbackIsSuccess
-                                        ? colors.onPrimaryContainer
-                                        : colors.onErrorContainer,
+                        // ==================================================
+                        // METADE SUPERIOR: Quadro ([Esq] = [Dir] + LaTeX)
+                        // e Botões de Ação à direita (Verificar, Undo, Pular)
+                        // ==================================================
+                        Expanded(
+                          flex: 52,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: FadeTransition(
+                                  opacity: _fadeOutController,
+                                  child: FadeTransition(
+                                    opacity: _fadeInController,
+                                    child: _buildFormulaBoard(colors),
                                   ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(
-                                      _feedback!,
-                                      style: TextStyle(
-                                        color: _feedbackIsSuccess
-                                            ? colors.onPrimaryContainer
-                                            : colors.onErrorContainer,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            ),
+                              const SizedBox(width: 8),
+                              SizedBox(
+                                width: constraints.maxWidth < 400 ? 64 : 84,
+                                child: _buildEquationActions(colors),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
+
+                        const SizedBox(height: 10),
+
+                        // ==================================================
+                        // METADE INFERIOR: Paleta de Operadores (Sem Scroll)
+                        // + Banner de Feedback sobreposto quando ativo
+                        // ==================================================
+                        Expanded(
+                          flex: 48,
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: _buildOperatorPalette(colors),
+                              ),
+                              if (_feedback != null)
+                                Positioned(
+                                  left: 8,
+                                  right: 8,
+                                  bottom: 8,
+                                  child: _buildFeedbackBanner(colors),
+                                ),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -504,114 +481,159 @@ class _GameScreenState extends ConsumerState<GameScreen>
     );
   }
 
-  Widget _buildNumberTiles(ColorScheme colors) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: FadeTransition(
-          opacity: _fadeOutController,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 10,
-            runSpacing: 10,
-            children: List.generate(_puzzle.numbers.length, (index) {
-              final used = _isNumberUsed(index);
-              final fadeAnimation = _tileFadeInAnimations[index];
-
-              return FadeTransition(
-                opacity: fadeAnimation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0, 0.18),
-                    end: Offset.zero,
-                  ).animate(fadeAnimation),
-                  child: SizedBox(
-                    width: 66,
-                    height: 58,
-                    child: FilledButton.tonal(
-                      onPressed: used ? null : () => _appendNumber(index),
-                      style: FilledButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        backgroundColor: used
-                            ? colors.surfaceContainerHighest
-                            : colors.secondaryContainer,
-                        foregroundColor: colors.onSecondaryContainer,
-                        disabledBackgroundColor: colors.surfaceContainerHighest,
-                        disabledForegroundColor: colors.onSurfaceVariant,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            _puzzle.numbers[index].toString(),
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          if (used) const Icon(Icons.check, size: 14),
-                        ],
-                      ),
-                    ),
+  Widget _buildFeedbackBanner(ColorScheme colors) {
+    return Material(
+      elevation: 3,
+      borderRadius: BorderRadius.circular(12),
+      color: _feedbackIsSuccess
+          ? colors.primaryContainer
+          : colors.errorContainer,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => setState(() => _feedback = null),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            children: [
+              Icon(
+                _feedbackIsSuccess ? Icons.check_circle : Icons.info_outline,
+                size: 20,
+                color: _feedbackIsSuccess
+                    ? colors.onPrimaryContainer
+                    : colors.onErrorContainer,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _feedback!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: _feedbackIsSuccess
+                        ? colors.onPrimaryContainer
+                        : colors.onErrorContainer,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              );
-            }),
+              ),
+              Icon(
+                Icons.close_rounded,
+                size: 18,
+                color: _feedbackIsSuccess
+                    ? colors.onPrimaryContainer
+                    : colors.onErrorContainer,
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Widget _buildEquationActions() {
+  Widget _buildEquationActions(ColorScheme colors) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        IconButton.filled(
-          tooltip: _l10n.verifyEquation,
-          onPressed: _isTransitioningPuzzle ? null : _verify,
-          icon: const Icon(Icons.check_rounded),
+        Expanded(
+          child: _buildActionTile(
+            tooltip: _l10n.verifyEquation,
+            icon: Icons.check_rounded,
+            label: _l10n.verifyEquation,
+            isPrimary: true,
+            key: const ValueKey('verify-equation-button'),
+            colors: colors,
+            onPressed: (_isTransitioningPuzzle || _isVerifyCoolingDown)
+                ? null
+                : _verify,
+          ),
         ),
-        IconButton(
-          tooltip: _l10n.undoLast,
-          onPressed: (_isTransitioningPuzzle || _activeTokens.isEmpty)
-              ? null
-              : _removeLastToken,
-          icon: const Icon(Icons.undo_rounded),
+        const SizedBox(height: 6),
+        Expanded(
+          child: _buildActionTile(
+            tooltip: _l10n.undoLast,
+            icon: Icons.undo_rounded,
+            label: _l10n.undoLast,
+            colors: colors,
+            onPressed: (_isTransitioningPuzzle || _operatorHistory.isEmpty)
+                ? null
+                : _removeLastToken,
+          ),
         ),
-        IconButton(
-          tooltip: _l10n.skipPuzzle,
-          onPressed: _isTransitioningPuzzle ? null : _nextPuzzleAnimated,
-          icon: const Icon(Icons.skip_next_rounded),
+        const SizedBox(height: 6),
+        Expanded(
+          child: _buildActionTile(
+            tooltip: _l10n.skipPuzzle,
+            icon: Icons.skip_next_rounded,
+            label: _l10n.skipPuzzle,
+            colors: colors,
+            onPressed: _isTransitioningPuzzle ? null : _nextPuzzleAnimated,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildFormulaPreview(ColorScheme colors) {
-    return Container(
-      key: const ValueKey('equation-latex-preview'),
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Center(
-          child: Math.tex(
-            _latexPreview,
-            mathStyle: MathStyle.display,
-            textStyle: const TextStyle(fontSize: 22),
-            onErrorFallback: (error) => Text(
-              _l10n.enterMathExpression,
-              style: TextStyle(color: colors.onSurfaceVariant),
-            ),
+  Widget _buildActionTile({
+    required String tooltip,
+    required IconData icon,
+    required String label,
+    required ColorScheme colors,
+    required VoidCallback? onPressed,
+    bool isPrimary = false,
+    Key? key,
+  }) {
+    final feedbackColor = _lastVerifyWasCorrect == null
+        ? null
+        : _lastVerifyWasCorrect!
+        ? Colors.green
+        : colors.error;
+    final backgroundColor = isPrimary
+        ? feedbackColor ?? colors.primary
+        : colors.secondaryContainer;
+    final foregroundColor = isPrimary
+        ? feedbackColor == null
+              ? colors.onPrimary
+              : _lastVerifyWasCorrect!
+              ? Colors.white
+              : colors.onError
+        : colors.onSecondaryContainer;
+
+    return Tooltip(
+      message: tooltip,
+      child: FilledButton(
+        key: key,
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: backgroundColor,
+          foregroundColor: foregroundColor,
+          disabledBackgroundColor: isPrimary && _isVerifyCoolingDown
+              ? backgroundColor
+              : null,
+          disabledForegroundColor: isPrimary && _isVerifyCoolingDown
+              ? foregroundColor
+              : null,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -620,40 +642,51 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   Widget _buildFormulaBoard(ColorScheme colors) {
     return Card(
+      margin: EdgeInsets.zero,
       elevation: 0,
       color: colors.surfaceContainerLow,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: colors.outlineVariant),
+        side: BorderSide(color: colors.outlineVariant, width: 1.5),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+        padding: const EdgeInsets.all(10),
+        child: Column(
           children: [
+            // Linha superior: [ Lado Esquerdo ] = [ Lado Direito ]
             Expanded(
-              child: _expressionSide(
-                _leftTokens,
-                isSelected: _leftSideSelected,
-                isLeft: true,
+              flex: 3,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _expressionSide(_leftTokens, isLeft: true)),
+                  Container(
+                    key: const ValueKey('fixed-equation-equals'),
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    alignment: Alignment.center,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '=',
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w900,
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(child: _expressionSide(_rightTokens, isLeft: false)),
+                ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                '=',
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w900,
-                  color: colors.primary,
-                ),
-              ),
-            ),
+            const SizedBox(height: 8),
+            // Linha inferior centralizada dentro do quadro: Caixa LATEX
             Expanded(
-              child: _expressionSide(
-                _rightTokens,
-                isSelected: !_leftSideSelected,
-                isLeft: false,
+              flex: 1,
+              child: FractionallySizedBox(
+                widthFactor: 0.85,
+                child: _buildFormulaPreview(colors),
               ),
             ),
           ],
@@ -662,175 +695,285 @@ class _GameScreenState extends ConsumerState<GameScreen>
     );
   }
 
-  Widget _buildCursorIndicator(ColorScheme colors) {
+  Widget _buildFormulaPreview(ColorScheme colors) {
     return Container(
-      width: 3,
-      height: 26,
-      margin: const EdgeInsets.symmetric(horizontal: 1),
+      key: const ValueKey('equation-latex-preview'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: colors.primary,
-        borderRadius: BorderRadius.circular(2),
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.outlineVariant),
       ),
-    );
-  }
-
-  Widget _expressionSide(
-    List<_PlacedToken> tokens, {
-    required bool isSelected,
-    required bool isLeft,
-  }) {
-    final colors = Theme.of(context).colorScheme;
-    final cursorIndex = (isLeft ? _leftCursorIndex : _rightCursorIndex)
-        .clamp(0, tokens.length);
-
-    void selectSideAndCursor(int newCursor) {
-      setState(() {
-        _leftSideSelected = isLeft;
-        if (isLeft) {
-          _leftCursorIndex = newCursor.clamp(0, _leftTokens.length);
-        } else {
-          _rightCursorIndex = newCursor.clamp(0, _rightTokens.length);
-        }
-      });
-    }
-
-    final children = <Widget>[];
-
-    // Área clicável no início da expressão (posição 0)
-    children.add(
-      GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => selectSideAndCursor(0),
-        child: SizedBox(
-          width: 12,
-          height: 30,
-          child: Center(
-            child: (isSelected && cursorIndex == 0)
-                ? _buildCursorIndicator(colors)
-                : const SizedBox.shrink(),
-          ),
-        ),
-      ),
-    );
-
-    for (var i = 0; i < tokens.length; i++) {
-      final token = tokens[i];
-      children.add(
-        GestureDetector(
-          onTap: () => selectSideAndCursor(i + 1),
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 7,
-              vertical: 5,
-            ),
-            decoration: BoxDecoration(
-              color: token.numberIndex == null
-                  ? colors.surfaceContainerHighest
-                  : colors.secondaryContainer,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              _operatorLabel(token.text),
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: token.numberIndex == null
-                    ? FontWeight.w600
-                    : FontWeight.w800,
-                color: colors.onSurface,
-              ),
-            ),
-          ),
-        ),
-      );
-
-      if (isSelected && cursorIndex == i + 1) {
-        children.add(_buildCursorIndicator(colors));
-      }
-    }
-
-    return Semantics(
-      button: true,
-      label: _l10n.selectEquationSide(
-        isLeft ? _l10n.leftSide : _l10n.rightSide,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: ValueKey(isLeft ? 'equation-side-left' : 'equation-side-right'),
-          borderRadius: BorderRadius.circular(14),
-          onTap: () => selectSideAndCursor(tokens.length),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            constraints: const BoxConstraints(minHeight: 92),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? colors.primaryContainer.withValues(alpha: 0.7)
-                  : colors.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: isSelected ? colors.primary : colors.outlineVariant,
-                width: isSelected ? 2 : 1,
-              ),
-            ),
-            child: tokens.isEmpty
-                ? Center(
-                    child: Text(
-                      isSelected ? _l10n.tapToAdd : _l10n.tapToSelect,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: colors.onSurfaceVariant,
-                        fontSize: 13,
-                      ),
-                    ),
-                  )
-                : Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 3,
-                    runSpacing: 7,
-                    children: children,
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: _latexPreview == null
+              ? Text(
+                  _l10n.latexRepresentation,
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
+                    fontSize: 15,
                   ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOperatorPalette(ColorScheme colors) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: _difficulty.availableOperators.map((operator) {
-            return Semantics(
-              button: true,
-              label: _l10n.addOperator(_operatorLabel(operator)),
-              child: OutlinedButton(
-                onPressed: _isTransitioningPuzzle
-                    ? null
-                    : () => _appendOperator(operator),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(48, 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 13),
-                  side: BorderSide(color: colors.outline),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                )
+              : Math.tex(
+                  _latexPreview!,
+                  mathStyle: MathStyle.display,
+                  textStyle: const TextStyle(fontSize: 22),
+                  onErrorFallback: (error) => Text(
+                    _l10n.enterMathExpression,
+                    style: TextStyle(color: colors.onSurfaceVariant),
                   ),
                 ),
-                child: Text(
-                  _operatorLabel(operator),
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+
+  Widget _expressionSide(List<_PlacedToken> tokens, {required bool isLeft}) {
+    final colors = Theme.of(context).colorScheme;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.outlineVariant, width: 1.5),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final slotCount = tokens.length + 1;
+          final availableW = constraints.maxWidth;
+          final availableH = constraints.maxHeight;
+          const minSlotWidth = 18.0;
+          final tokenWidths = tokens
+              .map((token) => token.isNumber ? 52.0 : 30.0)
+              .toList();
+          final naturalTokenWidth = tokenWidths.fold<double>(
+            0.0,
+            (total, width) => total + width,
+          );
+          final availableTokenWidth = math.max(
+            0.0,
+            availableW - slotCount * minSlotWidth,
+          );
+          final tokenScale = naturalTokenWidth > availableTokenWidth
+              ? availableTokenWidth / naturalTokenWidth
+              : 1.0;
+          final itemHeight = (availableH * 0.8).clamp(40.0, 90.0);
+
+          final children = <Widget>[];
+          for (var i = 0; i < tokens.length; i++) {
+            children.add(
+              Expanded(
+                child: _operatorDropSlot(
+                  isLeft: isLeft,
+                  index: i,
+                  height: itemHeight,
+                ),
+              ),
+            );
+            final token = tokens[i];
+            children.add(
+              Container(
+                key: token.isNumber
+                    ? ValueKey(
+                        'equation-number-${isLeft ? 'left' : 'right'}-$i',
+                      )
+                    : null,
+                width: tokenWidths[i] * tokenScale,
+                height: itemHeight,
+                padding: token.isNumber
+                    ? const EdgeInsets.symmetric(horizontal: 6)
+                    : EdgeInsets.zero,
+                alignment: Alignment.center,
+                decoration: token.isNumber
+                    ? BoxDecoration(
+                        color: colors.secondaryContainer,
+                        borderRadius: BorderRadius.circular(10),
+                      )
+                    : null,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _operatorLabel(token.text),
+                    style: TextStyle(
+                      fontSize: token.isNumber ? 30 : 22,
+                      fontWeight: token.isNumber
+                          ? FontWeight.w900
+                          : FontWeight.w700,
+                      color: colors.onSurface,
+                    ),
                   ),
                 ),
               ),
             );
-          }).toList(),
+          }
+
+          children.add(
+            Expanded(
+              child: _operatorDropSlot(
+                isLeft: isLeft,
+                index: tokens.length,
+                height: itemHeight,
+              ),
+            ),
+          );
+
+          return Row(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: children,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _operatorDropSlot({
+    required bool isLeft,
+    required int index,
+    required double height,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+    return DragTarget<String>(
+      key: ValueKey('operator-slot-${isLeft ? 'left' : 'right'}-$index'),
+      onWillAcceptWithDetails: (details) =>
+          _difficulty.availableOperators.contains(details.data),
+      onAcceptWithDetails: (details) =>
+          _insertOperator(details.data, isLeft: isLeft, index: index),
+      builder: (context, candidates, rejected) {
+        final draggedOperator = candidates.isEmpty ? null : candidates.first;
+        final previewOperator = draggedOperator == null
+            ? null
+            : _operatorLabel(draggedOperator);
+        final isTargeted = previewOperator != null;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 120),
+          height: height,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isTargeted ? colors.primaryContainer : Colors.transparent,
+            borderRadius: BorderRadius.circular(7),
+            border: isTargeted ? Border.all(color: colors.primary) : null,
+          ),
+          child: previewOperator != null
+              ? Text(
+                  previewOperator,
+                  style: TextStyle(
+                    color: colors.onPrimaryContainer,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                )
+              : null,
+        );
+      },
+    );
+  }
+
+  Widget _buildOperatorPalette(ColorScheme colors) {
+    final operators = _difficulty.availableOperators;
+
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      color: colors.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: colors.outlineVariant, width: 1.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final count = operators.length;
+            if (count == 0) return const SizedBox.shrink();
+
+            const spacing = 8.0;
+            final maxW = constraints.maxWidth;
+            final maxH = constraints.maxHeight;
+
+            // Calcula o melhor número de colunas/linhas para todos os
+            // operadores caberem simultaneamente sem scroll
+            var bestCols = 1;
+            var bestChipW = 48.0;
+            var bestChipH = 44.0;
+            var bestScore = -1.0;
+
+            for (var cols = 1; cols <= count; cols++) {
+              final rows = (count + cols - 1) ~/ cols;
+              final rawW = (maxW - (cols - 1) * spacing) / cols;
+              final rawH = (maxH - (rows - 1) * spacing) / rows;
+              if (rawW <= 0 || rawH <= 0) continue;
+
+              final chipW = rawW.clamp(28.0, 84.0);
+              final chipH = rawH.clamp(28.0, 64.0);
+              // Favorece peças maiores com proporção equilibrada
+              final minDim = math.min(chipW, chipH);
+              final score = minDim + (chipW * chipH) * 0.01;
+              if (score > bestScore) {
+                bestScore = score;
+                bestCols = cols;
+                bestChipW = chipW;
+                bestChipH = chipH;
+              }
+            }
+
+            final fontSize = (math.min(bestChipW, bestChipH) * 0.44).clamp(
+              14.0,
+              24.0,
+            );
+
+            return Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                runAlignment: WrapAlignment.center,
+                spacing: spacing,
+                runSpacing: spacing,
+                children: operators.map((operator) {
+                  final label = _operatorLabel(operator);
+                  final chip = Container(
+                    key: ValueKey('draggable-operator-$operator'),
+                    width: bestChipW,
+                    height: bestChipH,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: colors.outline),
+                      borderRadius: BorderRadius.circular(12),
+                      color: colors.surface,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                  return Semantics(
+                    label: _l10n.addOperator(label),
+                    child: Draggable<String>(
+                      data: operator,
+                      maxSimultaneousDrags: _isTransitioningPuzzle ? 0 : 1,
+                      feedback: Material(
+                        color: Colors.transparent,
+                        child: Opacity(opacity: 0.9, child: chip),
+                      ),
+                      childWhenDragging: Opacity(opacity: 0.35, child: chip),
+                      child: chip,
+                    ),
+                  );
+                }).toList(),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -838,8 +981,15 @@ class _GameScreenState extends ConsumerState<GameScreen>
 }
 
 class _PlacedToken {
-  const _PlacedToken(this.text, {this.numberIndex});
+  _PlacedToken(this.text, {this.isNumber = false});
 
   final String text;
-  final int? numberIndex;
+  final bool isNumber;
+}
+
+class _OperatorPlacement {
+  const _OperatorPlacement(this.token, {required this.isLeft});
+
+  final _PlacedToken token;
+  final bool isLeft;
 }

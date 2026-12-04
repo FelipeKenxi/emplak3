@@ -197,13 +197,12 @@ class SettingsScreen extends ConsumerWidget {
 
               return InkWell(
                 onTap: () => notifier.setSeedColor(color),
-                borderRadius: BorderRadius.circular(30),
                 child: Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
                     color: color,
-                    shape: BoxShape.circle,
+                    shape: BoxShape.rectangle,
                     border: selected
                         ? Border.all(
                             color: Theme.of(context).colorScheme.onSurface,

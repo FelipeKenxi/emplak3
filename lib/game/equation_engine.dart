@@ -429,7 +429,7 @@ class _BinaryNode implements _ExpressionNode {
       '+' => '$leftLatex + $rightLatex',
       '-' => '$leftLatex - $rightLatex',
       '*' => '$leftLatex \\times $rightLatex',
-      '/' => '\\frac{$leftLatex}{$rightLatex}',
+      '/' => '$leftLatex / $rightLatex',
       '**' => '$leftLatex^{$rightLatex}',
       _ => '$leftLatex $operator $rightLatex',
     };

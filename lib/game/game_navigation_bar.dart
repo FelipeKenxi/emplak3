@@ -1,9 +1,8 @@
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 
-class GameNavigationBar extends StatelessWidget {
+class GameNavigationBar extends StatefulWidget {
   const GameNavigationBar({
     super.key,
     required this.onHelp,
@@ -15,11 +14,28 @@ class GameNavigationBar extends StatelessWidget {
   final VoidCallback onSettings;
   final int selectedIndex;
 
-  void _onTap(BuildContext context, int index) {
+  @override
+  State<GameNavigationBar> createState() => _GameNavigationBarState();
+}
+
+class _GameNavigationBarState extends State<GameNavigationBar> {
+  late int _selectedIndex = widget.selectedIndex;
+
+  @override
+  void didUpdateWidget(covariant GameNavigationBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedIndex != widget.selectedIndex) {
+      _selectedIndex = widget.selectedIndex;
+    }
+  }
+
+  void _onTap(int index) {
+    setState(() => _selectedIndex = index);
+
     if (index == 0) {
-      onHelp();
+      widget.onHelp();
     } else if (index == 1) {
-      onSettings();
+      widget.onSettings();
     }
   }
 
@@ -28,31 +44,65 @@ class GameNavigationBar extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return CurvedNavigationBar(
-      index: selectedIndex,
-      height: 66,
-      color: colors.primary,
-      buttonBackgroundColor: colors.primary,
-      backgroundColor: colors.surface,
-      animationCurve: Curves.easeInOut,
-      animationDuration: const Duration(milliseconds: 250),
-      onTap: (index) => _onTap(context, index),
-      items: [
-        _item(Icons.help_outline_rounded, l10n.help, colors.onPrimary),
-        _item(Icons.settings_outlined, l10n.settings, colors.onPrimary),
-      ],
+    return Material(
+      color: colors.surface,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 66,
+          child: Row(
+            children: [
+              Expanded(
+                child: _item(
+                  Icons.help_outline_rounded,
+                  l10n.help,
+                  0,
+                  colors,
+                ),
+              ),
+              Expanded(
+                child: _item(
+                  Icons.settings_outlined,
+                  l10n.settings,
+                  1,
+                  colors,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
-  Widget _item(IconData icon, String label, Color color) {
-    return Tooltip(
-      message: label,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 20, color: color),
-          Text(label, style: TextStyle(color: color, fontSize: 9)),
-        ],
+  Widget _item(IconData icon, String label, int index, ColorScheme colors) {
+    final selected = _selectedIndex == index;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _onTap(index),
+        child: Tooltip(
+          message: label,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 22,
+                color: selected ? colors.primary : colors.onSurfaceVariant,
+              ),
+              Text(
+                label,
+                style: TextStyle(color: colors.onSurfaceVariant, fontSize: 9),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
