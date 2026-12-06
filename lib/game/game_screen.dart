@@ -403,6 +403,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
           return LayoutBuilder(
             builder: (context, constraints) {
+              final isCompactWidth = constraints.maxWidth < 600;
               final maxContentWidth = constraints.maxWidth > 900
                   ? 840.0
                   : 680.0;
@@ -415,41 +416,67 @@ class _GameScreenState extends ConsumerState<GameScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // ==================================================
-                        // METADE SUPERIOR: Quadro ([Esq] = [Dir] + LaTeX)
-                        // e Botões de Ação à direita (Verificar, Undo, Pular)
-                        // ==================================================
+                        // METADE SUPERIOR: Quadro + Botões (embaixo no celular, ao lado no desktop)
                         Expanded(
-                          flex: 52,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Expanded(
-                                child: FadeTransition(
-                                  opacity: _fadeOutController,
-                                  child: FadeTransition(
-                                    opacity: _fadeInController,
-                                    child: _buildFormulaBoard(colors),
-                                  ),
+                          flex: isCompactWidth ? 54 : 52,
+                          child: isCompactWidth
+                              ? Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(
+                                      child: FadeTransition(
+                                        opacity: _fadeOutController,
+                                        child: FadeTransition(
+                                          opacity: _fadeInController,
+                                          child: _buildFormulaBoard(
+                                            colors,
+                                            isCompact: true,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    SizedBox(
+                                      height: 52,
+                                      child: _buildEquationActions(
+                                        colors, true
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(
+                                      child: FadeTransition(
+                                        opacity: _fadeOutController,
+                                        child: FadeTransition(
+                                          opacity: _fadeInController,
+                                          child: _buildFormulaBoard(
+                                            colors,
+                                            isCompact: false,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    SizedBox(
+                                      width: 84,
+                                      child: _buildEquationActions(
+                                        colors, false
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              SizedBox(
-                                width: constraints.maxWidth < 400 ? 64 : 84,
-                                child: _buildEquationActions(colors),
-                              ),
-                            ],
-                          ),
                         ),
 
                         const SizedBox(height: 10),
 
-                        // ==================================================
-                        // METADE INFERIOR: Paleta de Operadores (Sem Scroll)
-                        // + Banner de Feedback sobreposto quando ativo
-                        // ==================================================
+                        // METADE INFERIOR: Paleta de Operadores
                         Expanded(
-                          flex: 48,
+                          flex: isCompactWidth ? 46 : 48,
                           child: Stack(
                             children: [
                               Positioned.fill(
@@ -531,47 +558,60 @@ class _GameScreenState extends ConsumerState<GameScreen>
     );
   }
 
-  Widget _buildEquationActions(ColorScheme colors) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: _buildActionTile(
-            tooltip: _l10n.verifyEquation,
-            icon: Icons.check_rounded,
-            label: _l10n.verifyEquation,
-            isPrimary: true,
-            key: const ValueKey('verify-equation-button'),
-            colors: colors,
-            onPressed: (_isTransitioningPuzzle || _isVerifyCoolingDown)
-                ? null
-                : _verify,
-          ),
+  Widget _buildEquationActions(ColorScheme colors, bool isHorizontal) {
+    final tiles = [
+      Expanded(
+        flex: isHorizontal ? 3 : 1,
+        child: _buildActionTile(
+          tooltip: _l10n.verifyEquation,
+          icon: Icons.check_rounded,
+          label: _l10n.verifyEquation,
+          isPrimary: true,
+          isHorizontal: isHorizontal,
+          key: const ValueKey('verify-equation-button'),
+          colors: colors,
+          onPressed: (_isTransitioningPuzzle || _isVerifyCoolingDown)
+              ? null
+              : _verify,
         ),
-        const SizedBox(height: 6),
-        Expanded(
-          child: _buildActionTile(
-            tooltip: _l10n.undoLast,
-            icon: Icons.undo_rounded,
-            label: _l10n.undoLast,
-            colors: colors,
-            onPressed: (_isTransitioningPuzzle || _operatorHistory.isEmpty)
-                ? null
-                : _removeLastToken,
-          ),
+      ),
+      SizedBox(width: isHorizontal ? 6 : 0, height: isHorizontal ? 0 : 6),
+      Expanded(
+        flex: isHorizontal ? 2 : 1,
+        child: _buildActionTile(
+          tooltip: _l10n.undoLast,
+          icon: Icons.undo_rounded,
+          label: _l10n.undoLast,
+          isHorizontal: isHorizontal,
+          colors: colors,
+          onPressed: (_isTransitioningPuzzle || _operatorHistory.isEmpty)
+              ? null
+              : _removeLastToken,
         ),
-        const SizedBox(height: 6),
-        Expanded(
-          child: _buildActionTile(
-            tooltip: _l10n.skipPuzzle,
-            icon: Icons.skip_next_rounded,
-            label: _l10n.skipPuzzle,
-            colors: colors,
-            onPressed: _isTransitioningPuzzle ? null : _nextPuzzleAnimated,
-          ),
+      ),
+      SizedBox(width: isHorizontal ? 6 : 0, height: isHorizontal ? 0 : 6),
+      Expanded(
+        flex: isHorizontal ? 2 : 1,
+        child: _buildActionTile(
+          tooltip: _l10n.skipPuzzle,
+          icon: Icons.skip_next_rounded,
+          label: _l10n.skipPuzzle,
+          isHorizontal: isHorizontal,
+          colors: colors,
+          onPressed: _isTransitioningPuzzle ? null : _nextPuzzleAnimated,
         ),
-      ],
-    );
+      ),
+    ];
+
+    return isHorizontal
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: tiles,
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: tiles,
+          );
   }
 
   Widget _buildActionTile({
@@ -581,6 +621,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
     required ColorScheme colors,
     required VoidCallback? onPressed,
     bool isPrimary = false,
+    bool isHorizontal = false,
     Key? key,
   }) {
     final feedbackColor = _lastVerifyWasCorrect == null
@@ -613,34 +654,52 @@ class _GameScreenState extends ConsumerState<GameScreen>
           disabledForegroundColor: isPrimary && _isVerifyCoolingDown
               ? foregroundColor
               : null,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 22),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+          child: isHorizontal
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 4),
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 22),
+                    const SizedBox(height: 2),
+                    Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
         ),
       ),
     );
   }
 
-  Widget _buildFormulaBoard(ColorScheme colors) {
+  Widget _buildFormulaBoard(ColorScheme colors, {required bool isCompact}) {
+    final leftWeight = math.max(2, _leftTokens.length + 1);
+    final rightWeight = math.max(2, _rightTokens.length + 1);
+
     return Card(
       margin: EdgeInsets.zero,
       elevation: 0,
@@ -650,7 +709,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
         side: BorderSide(color: colors.outlineVariant, width: 1.5),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(10),
+        padding: EdgeInsets.all(isCompact ? 8 : 10),
         child: Column(
           children: [
             // Linha superior: [ Lado Esquerdo ] = [ Lado Direito ]
@@ -659,24 +718,32 @@ class _GameScreenState extends ConsumerState<GameScreen>
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: _expressionSide(_leftTokens, isLeft: true)),
+                  Expanded(
+                    flex: leftWeight,
+                    child: _expressionSide(_leftTokens, isLeft: true),
+                  ),
                   Container(
                     key: const ValueKey('fixed-equation-equals'),
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isCompact ? 4 : 6,
+                    ),
                     alignment: Alignment.center,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
                         '=',
                         style: TextStyle(
-                          fontSize: 30,
+                          fontSize: isCompact ? 24 : 30,
                           fontWeight: FontWeight.w900,
                           color: colors.primary,
                         ),
                       ),
                     ),
                   ),
-                  Expanded(child: _expressionSide(_rightTokens, isLeft: false)),
+                  Expanded(
+                    flex: rightWeight,
+                    child: _expressionSide(_rightTokens, isLeft: false),
+                  ),
                 ],
               ),
             ),
@@ -685,7 +752,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
             Expanded(
               flex: 1,
               child: FractionallySizedBox(
-                widthFactor: 0.85,
+                widthFactor: isCompact ? 0.94 : 0.85,
                 child: _buildFormulaPreview(colors),
               ),
             ),
@@ -734,7 +801,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -745,9 +812,14 @@ class _GameScreenState extends ConsumerState<GameScreen>
           final slotCount = tokens.length + 1;
           final availableW = constraints.maxWidth;
           final availableH = constraints.maxHeight;
-          const minSlotWidth = 18.0;
+
+          // Encolhe a largura mínima dos slots vazios conforme entram mais tokens
+          final minSlotWidth = (14.0 - tokens.length * 1.2).clamp(6.0, 14.0);
+          final baseNumberW = 46.0;
+          final baseOperatorW = 24.0;
+
           final tokenWidths = tokens
-              .map((token) => token.isNumber ? 52.0 : 30.0)
+              .map((token) => token.isNumber ? baseNumberW : baseOperatorW)
               .toList();
           final naturalTokenWidth = tokenWidths.fold<double>(
             0.0,
@@ -757,22 +829,32 @@ class _GameScreenState extends ConsumerState<GameScreen>
             0.0,
             availableW - slotCount * minSlotWidth,
           );
-          final tokenScale = naturalTokenWidth > availableTokenWidth
+
+          // Mantém escala mínima de 0.62 para nunca esmagar os dígitos
+          final rawScale = naturalTokenWidth > availableTokenWidth
               ? availableTokenWidth / naturalTokenWidth
               : 1.0;
-          final itemHeight = (availableH * 0.8).clamp(40.0, 90.0);
+          final tokenScale = rawScale.clamp(0.62, 1.0);
+          final needsScroll = rawScale < 0.62;
+
+          final itemHeight = (availableH * 0.78).clamp(36.0, 84.0);
+          final numberFontSize = (28.0 * tokenScale).clamp(16.0, 28.0);
+          final operatorFontSize = (21.0 * tokenScale).clamp(13.0, 21.0);
+
+          Widget buildSlot(int index) {
+            final slot = _operatorDropSlot(
+              isLeft: isLeft,
+              index: index,
+              height: itemHeight,
+            );
+            return needsScroll
+                ? SizedBox(width: minSlotWidth, child: slot)
+                : Expanded(child: slot);
+          }
 
           final children = <Widget>[];
           for (var i = 0; i < tokens.length; i++) {
-            children.add(
-              Expanded(
-                child: _operatorDropSlot(
-                  isLeft: isLeft,
-                  index: i,
-                  height: itemHeight,
-                ),
-              ),
-            );
+            children.add(buildSlot(i));
             final token = tokens[i];
             children.add(
               Container(
@@ -784,13 +866,13 @@ class _GameScreenState extends ConsumerState<GameScreen>
                 width: tokenWidths[i] * tokenScale,
                 height: itemHeight,
                 padding: token.isNumber
-                    ? const EdgeInsets.symmetric(horizontal: 6)
+                    ? EdgeInsets.symmetric(horizontal: 4 * tokenScale)
                     : EdgeInsets.zero,
                 alignment: Alignment.center,
                 decoration: token.isNumber
                     ? BoxDecoration(
                         color: colors.secondaryContainer,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(10 * tokenScale),
                       )
                     : null,
                 child: FittedBox(
@@ -798,7 +880,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
                   child: Text(
                     _operatorLabel(token.text),
                     style: TextStyle(
-                      fontSize: token.isNumber ? 30 : 22,
+                      fontSize: token.isNumber
+                          ? numberFontSize
+                          : operatorFontSize,
                       fontWeight: token.isNumber
                           ? FontWeight.w900
                           : FontWeight.w700,
@@ -810,21 +894,20 @@ class _GameScreenState extends ConsumerState<GameScreen>
             );
           }
 
-          children.add(
-            Expanded(
-              child: _operatorDropSlot(
-                isLeft: isLeft,
-                index: tokens.length,
-                height: itemHeight,
-              ),
-            ),
-          );
+          children.add(buildSlot(tokens.length));
 
-          return Row(
-            mainAxisSize: MainAxisSize.max,
+          final row = Row(
+            mainAxisSize: needsScroll ? MainAxisSize.min : MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: children,
           );
+
+          return needsScroll
+              ? SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: row,
+                )
+              : row;
         },
       ),
     );
