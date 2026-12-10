@@ -1,0 +1,1666 @@
+[
+  {
+    "placa": "0697",
+    "numeros": [
+      0,
+      6,
+      9,
+      7
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "(",
+      "-",
+      "0",
+      ")",
+      "!",
+      "+",
+      "(",
+      "-",
+      "6",
+      "+",
+      "9",
+      ")",
+      "!"
+    ],
+    "lado_direito": [
+      "7"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 0,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "2027",
+    "numeros": [
+      2,
+      0,
+      2,
+      7
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "-",
+      "2"
+    ],
+    "lado_direito": [
+      "(",
+      "-",
+      "0",
+      ")",
+      "!",
+      "-",
+      "√",
+      "(",
+      "2",
+      "+",
+      "7",
+      ")"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 2,
+        "prefixos": [
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 0,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "-"
+      },
+      {
+        "digito": 2,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "2556",
+    "numeros": [
+      2,
+      5,
+      5,
+      6
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "(",
+      "-",
+      "2",
+      "-",
+      "-",
+      "5",
+      ")",
+      "!",
+      "*",
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 2,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "-"
+      },
+      {
+        "digito": 5,
+        "prefixos": [
+          "-"
+        ],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "4979",
+    "numeros": [
+      4,
+      9,
+      7,
+      9
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "4",
+      "!"
+    ],
+    "lado_direito": [
+      "9",
+      "!",
+      "÷",
+      "7",
+      "!",
+      "÷",
+      "√",
+      "9"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "4997",
+    "numeros": [
+      4,
+      9,
+      9,
+      7
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "4",
+      "!"
+    ],
+    "lado_direito": [
+      "9",
+      "!",
+      "÷",
+      "√",
+      "9",
+      "÷",
+      "7",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "5586",
+    "numeros": [
+      5,
+      5,
+      8,
+      6
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "5",
+      "!",
+      "*",
+      "(",
+      "-",
+      "5",
+      "-",
+      "-",
+      "8",
+      ")",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "-"
+      },
+      {
+        "digito": 8,
+        "prefixos": [
+          "-"
+        ],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "5626",
+    "numeros": [
+      5,
+      6,
+      2,
+      6
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "5",
+      "!",
+      "*",
+      "(",
+      "6",
+      "÷",
+      "2",
+      ")",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "5658",
+    "numeros": [
+      5,
+      6,
+      5,
+      8
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!",
+      "÷",
+      "(",
+      "-",
+      "5",
+      "+",
+      "8",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 5,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 8,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "5662",
+    "numeros": [
+      5,
+      6,
+      6,
+      2
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!",
+      "÷",
+      "(",
+      "6",
+      "÷",
+      "2",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "5669",
+    "numeros": [
+      5,
+      6,
+      6,
+      9
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!",
+      "÷",
+      "(",
+      "-",
+      "6",
+      "+",
+      "9",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6256",
+    "numeros": [
+      6,
+      2,
+      5,
+      6
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "(",
+      "6",
+      "÷",
+      "2",
+      ")",
+      "!",
+      "*",
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6558",
+    "numeros": [
+      6,
+      5,
+      5,
+      8
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "5",
+      "!",
+      "*",
+      "(",
+      "-",
+      "5",
+      "+",
+      "8",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 8,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6562",
+    "numeros": [
+      6,
+      5,
+      6,
+      2
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "5",
+      "!",
+      "*",
+      "(",
+      "6",
+      "÷",
+      "2",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6569",
+    "numeros": [
+      6,
+      5,
+      6,
+      9
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "5",
+      "!",
+      "*",
+      "(",
+      "-",
+      "6",
+      "+",
+      "9",
+      ")",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 6,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6625",
+    "numeros": [
+      6,
+      6,
+      2,
+      5
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "(",
+      "6",
+      "÷",
+      "2",
+      ")",
+      "!",
+      "*",
+      "5",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6695",
+    "numeros": [
+      6,
+      6,
+      9,
+      5
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "(",
+      "-",
+      "6",
+      "+",
+      "9",
+      ")",
+      "!",
+      "*",
+      "5",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "+"
+      },
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6727",
+    "numeros": [
+      6,
+      7,
+      2,
+      7
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "6",
+      "!",
+      "*",
+      "√",
+      "(",
+      "7",
+      "**",
+      "2",
+      ")"
+    ],
+    "lado_direito": [
+      "7",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 7,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "**"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6772",
+    "numeros": [
+      6,
+      7,
+      7,
+      2
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "7",
+      "!",
+      "÷",
+      "√",
+      "(",
+      "7",
+      "**",
+      "2",
+      ")"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "**"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "6956",
+    "numeros": [
+      6,
+      9,
+      5,
+      6
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "(",
+      "-",
+      "6",
+      "-",
+      "-",
+      "9",
+      ")",
+      "!",
+      "*",
+      "5",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 6,
+        "prefixos": [
+          "(",
+          "-"
+        ],
+        "sufixos": [],
+        "operador_direita": "-"
+      },
+      {
+        "digito": 9,
+        "prefixos": [
+          "-"
+        ],
+        "sufixos": [
+          ")",
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 5,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "7267",
+    "numeros": [
+      7,
+      2,
+      6,
+      7
+    ],
+    "posicao_igual": 3,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "√",
+      "(",
+      "7",
+      "**",
+      "2",
+      ")",
+      "*",
+      "6",
+      "!"
+    ],
+    "lado_direito": [
+      "7",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 7,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "**"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "7672",
+    "numeros": [
+      7,
+      6,
+      7,
+      2
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "7",
+      "!"
+    ],
+    "lado_direito": [
+      "6",
+      "!",
+      "*",
+      "√",
+      "(",
+      "7",
+      "**",
+      "2",
+      ")"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 7,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "**"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "7726",
+    "numeros": [
+      7,
+      7,
+      2,
+      6
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 17,
+    "lado_esquerdo": [
+      "7",
+      "!"
+    ],
+    "lado_direito": [
+      "√",
+      "(",
+      "7",
+      "**",
+      "2",
+      ")",
+      "*",
+      "6",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 7,
+        "prefixos": [
+          "√",
+          "("
+        ],
+        "sufixos": [],
+        "operador_direita": "**"
+      },
+      {
+        "digito": 2,
+        "prefixos": [],
+        "sufixos": [
+          ")"
+        ],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 6,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "7949",
+    "numeros": [
+      7,
+      9,
+      4,
+      9
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "7",
+      "!"
+    ],
+    "lado_direito": [
+      "9",
+      "!",
+      "÷",
+      "4",
+      "!",
+      "÷",
+      "√",
+      "9"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "9794",
+    "numeros": [
+      9,
+      7,
+      9,
+      4
+    ],
+    "posicao_igual": 2,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "9",
+      "!",
+      "÷",
+      "7",
+      "!"
+    ],
+    "lado_direito": [
+      "√",
+      "9",
+      "*",
+      "4",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": "*"
+      },
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "9947",
+    "numeros": [
+      9,
+      9,
+      4,
+      7
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "√",
+      "9"
+    ],
+    "lado_direito": [
+      "9",
+      "!",
+      "÷",
+      "4",
+      "!",
+      "÷",
+      "7",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  },
+  {
+    "placa": "9974",
+    "numeros": [
+      9,
+      9,
+      7,
+      4
+    ],
+    "posicao_igual": 1,
+    "dificuldade": 16,
+    "lado_esquerdo": [
+      "√",
+      "9"
+    ],
+    "lado_direito": [
+      "9",
+      "!",
+      "÷",
+      "7",
+      "!",
+      "÷",
+      "4",
+      "!"
+    ],
+    "slots_esquerdo": [
+      {
+        "digito": 9,
+        "prefixos": [
+          "√"
+        ],
+        "sufixos": [],
+        "operador_direita": null
+      }
+    ],
+    "slots_direito": [
+      {
+        "digito": 9,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 7,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": "÷"
+      },
+      {
+        "digito": 4,
+        "prefixos": [],
+        "sufixos": [
+          "!"
+        ],
+        "operador_direita": null
+      }
+    ]
+  }
+]
