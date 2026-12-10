@@ -326,4 +326,171 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get saveSolutionError =>
       'Não foi possível salvar sua pontuação na nuvem. Verifique sua conexão.';
+
+  @override
+  String get selectLanguage => 'Selecionar idioma';
+
+  @override
+  String get whatsNewTitle => 'Novidades da v0.3';
+
+  @override
+  String get whatsNewEquationDiffTitle => 'Dificuldade da equação';
+
+  @override
+  String get whatsNewEquationDiffDesc =>
+      'Escolha a dificuldade das placas (os modos Avançado e Difícil não têm esta opção).';
+
+  @override
+  String get whatsNewDragDropTitle => 'Arraste ou toque nos operadores';
+
+  @override
+  String get whatsNewDragDropDesc =>
+      'Agora você pode arrastar operadores diretamente para a equação, além de tocar.';
+
+  @override
+  String get whatsNewScrollViewTitle => 'Visualização rolável da equação';
+
+  @override
+  String get whatsNewScrollViewDesc =>
+      'Exibição atualizada da equação que rola horizontalmente quando fica muito larga.';
+
+  @override
+  String get whatsNewDailyTitle => 'Desafio diário';
+
+  @override
+  String get whatsNewDailyDesc =>
+      'Adicionado um desafio diário com restrições específicas de operadores.';
+
+  @override
+  String get gotIt => 'Entendi!';
+
+  @override
+  String get hintApplied =>
+      'Dica aplicada! A pontuação desta placa valerá metade.';
+
+  @override
+  String get dailyChallengeCompleted => 'Desafio diário concluído!';
+
+  @override
+  String get puzzleLoadError => 'Não foi possível carregar o desafio.';
+
+  @override
+  String equationDifficultyAnnouncement(int rank) {
+    return 'Dificuldade da equação $rank';
+  }
+
+  @override
+  String get hintTooltip => 'Dica (reduz pontuação pela metade)';
+
+  @override
+  String get hintLabel => 'Dica';
+
+  @override
+  String get tapToRemove => 'Toque para remover';
+
+  @override
+  String plateDifficultyTitle(String difficulty) {
+    return 'Dificuldade das placas ($difficulty)';
+  }
+
+  @override
+  String get plateDifficultyDescription =>
+      'Escolha se as placas devem escalar com sua pontuação ou se prefere fixar uma faixa.';
+
+  @override
+  String get dynamicSelection => 'Seleção padrão (dinâmica)';
+
+  @override
+  String get dynamicSelectionDescription =>
+      'Ajusta a dificuldade das soluções automaticamente conforme seus pontos.';
+
+  @override
+  String get manualSelection => 'Seleção manual';
+
+  @override
+  String get manualSelectionDescription =>
+      'Escolha exatamente qual nível de solução deseja praticar.';
+
+  @override
+  String get continueToGame => 'Continuar para o jogo';
+
+  @override
+  String get rankingTop10 => 'Ranking Top 10';
+
+  @override
+  String get viewRanking => 'Ver ranking';
+
+  @override
+  String get rankingTitle => 'Top 10 • Ranking';
+
+  @override
+  String rankingLoadError(String error) {
+    return 'Erro ao carregar ranking: $error';
+  }
+
+  @override
+  String rankingNoScores(String difficulty) {
+    return 'Nenhum jogador pontuou em $difficulty ainda.';
+  }
+
+  @override
+  String get youLabel => 'Você';
+
+  @override
+  String yourPosition(int rank, int score) {
+    return 'Sua posição: #$rank ($score pts)';
+  }
+
+  @override
+  String get noScoreInDifficulty => 'Você ainda não pontuou nesta dificuldade.';
+
+  @override
+  String get dailyChallenge => 'Desafio diário';
+
+  @override
+  String get completed => 'Concluído';
+
+  @override
+  String get playDailyChallengeAgain => 'Jogar desafio diário novamente';
+
+  @override
+  String get playDailyChallenge => 'Jogar desafio diário';
+
+  @override
+  String get tierEasy => 'Fácil (Nível 1–6)';
+
+  @override
+  String get tierIntermediate => 'Intermediário (Nível 7–11)';
+
+  @override
+  String get tierHard => 'Difícil (Nível 12–15)';
+
+  @override
+  String get tierVeryHard => 'Muito difícil (Nível 16–17)';
+
+  @override
+  String get tierExtreme => 'Dificílimo (Desafio livre)';
+
+  @override
+  String get playerFallback => 'Jogador';
+
+  @override
+  String restrictionOperatorForbidden(String operator, int actual) {
+    return 'Restrição do desafio: não é permitido usar \"$operator\" (usado $actual vez(es)).';
+  }
+
+  @override
+  String restrictionOperatorExact(int expected, String operator, int actual) {
+    return 'Restrição do desafio: use exatamente $expected \"$operator\" (você usou $actual).';
+  }
+
+  @override
+  String unknownUnaryOperator(String operator) {
+    return 'Operador unário desconhecido: $operator.';
+  }
+
+  @override
+  String unknownBinaryOperator(String operator) {
+    return 'Operador binário desconhecido: $operator.';
+  }
 }

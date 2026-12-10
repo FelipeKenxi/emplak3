@@ -12,6 +12,7 @@ class EquationValidationResult {
     this.leftValue,
     this.rightValue,
     this.latex,
+    this.operatorCounts = const {},
   });
 
   final bool isCorrect;
@@ -19,22 +20,65 @@ class EquationValidationResult {
   final double? leftValue;
   final double? rightValue;
   final String? latex;
+  final Map<String, int> operatorCounts;
+
+  int get totalOperators =>
+      operatorCounts.values.fold<int>(0, (sum, count) => sum + count);
 }
 
 /// Motor independente da interface Flutter.
-///
-/// A interface monta os lados esquerdo e direito como strings. Este motor
-/// tokeniza, analisa, avalia e verifica se a expressão respeita a dificuldade.
 class EquationEngine {
   EquationEngine._();
 
   static const double _epsilon = 1e-9;
+
+  /// Conta quantos operadores de cada tipo foram usados nos dois lados da equação.
+  /// Pares como `(...)`, `|...|`, `⌊...⌋`, `⌈...⌉` são contados por ocorrência da operação.
+  static Map<String, int> countOperatorsFromStrings(String left, String right) {
+    final strings = AppLocalizationsPt();
+    try {
+      final tokens = <_Token>[
+        if (left.trim().isNotEmpty) ..._tokenize(left, strings),
+        if (right.trim().isNotEmpty) ..._tokenize(right, strings),
+      ];
+      return _countOperators(tokens);
+    } on FormatException {
+      return const {};
+    }
+  }
+
+  static Map<String, int> _countOperators(List<_Token> tokens) {
+    final counts = <String, int>{};
+    var pipeCount = 0;
+
+    for (final token in tokens) {
+      if (token.type != _TokenType.operator) continue;
+      final text = token.text;
+
+      // Ignora símbolos de fechamento para não contar pares em dobro
+      if (text == ')' || text == '⌋' || text == '⌉') continue;
+
+      if (text == '|') {
+        pipeCount++;
+        continue;
+      }
+
+      counts[text] = (counts[text] ?? 0) + 1;
+    }
+
+    if (pipeCount > 0) {
+      counts['|'] = (pipeCount / 2).ceil();
+    }
+
+    return Map<String, int>.unmodifiable(counts);
+  }
 
   static EquationValidationResult validate({
     required String left,
     required String right,
     required List<int> puzzleNumbers,
     required GameDifficulty difficulty,
+    Map<String, int>? operatorRestrictions,
     AppLocalizations? l10n,
   }) {
     final strings = l10n ?? AppLocalizationsPt();
@@ -46,6 +90,7 @@ class EquationEngine {
       final leftTokens = _tokenize(left, strings);
       final rightTokens = _tokenize(right, strings);
       final allTokens = <_Token>[...leftTokens, ...rightTokens];
+      final counts = _countOperators(allTokens);
 
       _checkAllowedOperators(allTokens, difficulty, strings);
       _checkNumbersUsedExactlyOnce(allTokens, puzzleNumbers, strings);
@@ -66,7 +111,12 @@ class EquationEngine {
           leftValue: leftValue,
           rightValue: rightValue,
           latex: latex,
+          operatorCounts: counts,
         );
+      }
+
+      if (operatorRestrictions != null && operatorRestrictions.isNotEmpty) {
+        _checkOperatorRestrictions(counts, operatorRestrictions, strings);
       }
 
       return EquationValidationResult(
@@ -75,6 +125,7 @@ class EquationEngine {
         leftValue: leftValue,
         rightValue: rightValue,
         latex: latex,
+        operatorCounts: counts,
       );
     } on FormatException catch (error) {
       return EquationValidationResult(
@@ -89,8 +140,30 @@ class EquationEngine {
     }
   }
 
-  /// Converte ambos os lados para TeX. Retorna null enquanto a expressão
-  /// estiver incompleta, para a interface poder continuar aceitando tokens.
+  static void _checkOperatorRestrictions(
+    Map<String, int> actualCounts,
+    Map<String, int> restrictions,
+    AppLocalizations l10n,
+  ) {
+    for (final entry in restrictions.entries) {
+      final op = entry.key;
+      final expected = entry.value;
+      final actual = actualCounts[op] ?? 0;
+
+      if (actual != expected) {
+        final display = _displayOperator(op, l10n);
+        if (expected == 0) {
+          throw FormatException(
+            l10n.restrictionOperatorForbidden(display, actual),
+          );
+        }
+        throw FormatException(
+          l10n.restrictionOperatorExact(expected, display, actual),
+        );
+      }
+    }
+  }
+
   static String? tryBuildLatex(
     String left,
     String right, {
@@ -264,7 +337,6 @@ class EquationEngine {
       };
 
   static String _cleanExceptionMessage(String message) {
-    // FormatException.message é Object em algumas versões do Dart.
     final normalized = message.toString();
     return normalized.replaceFirst(RegExp(r'^FormatException: '), '');
   }
@@ -352,7 +424,7 @@ class _UnaryNode implements _ExpressionNode {
         }
         return result;
       default:
-        throw FormatException('Operador unário desconhecido: $operator.');
+        throw FormatException(l10n.unknownUnaryOperator(operator));
     }
   }
 
@@ -412,7 +484,7 @@ class _BinaryNode implements _ExpressionNode {
         result = math.pow(leftValue, rightValue).toDouble();
         break;
       default:
-        throw FormatException('Operador binário desconhecido: $operator.');
+        throw FormatException(l10n.unknownBinaryOperator(operator));
     }
 
     if (!result.isFinite) {

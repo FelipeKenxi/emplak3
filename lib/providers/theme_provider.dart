@@ -1,16 +1,13 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum AppFontFamily {
-  system('Padrão', null),
-  sansSerif('Sem serifa', 'sans-serif'),
-  serif('Serifada', 'serif'),
-  monospace('Monoespaçada', 'monospace');
+  system(null),
+  sansSerif('sans-serif'),
+  serif('serif'),
+  monospace('monospace');
 
-  const AppFontFamily(this.label, this.fontFamily);
-
-  final String label;
+  const AppFontFamily(this.fontFamily);
   final String? fontFamily;
 }
 
@@ -65,5 +62,5 @@ class ThemeSettingsNotifier extends Notifier<ThemeSettings> {
 
 final themeSettingsProvider =
     NotifierProvider<ThemeSettingsNotifier, ThemeSettings>(
-  ThemeSettingsNotifier.new,
-);
+      ThemeSettingsNotifier.new,
+    );

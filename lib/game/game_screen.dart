@@ -12,15 +12,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 import '../services/firestore_service.dart';
 import '../settings/settings_screen.dart';
+import 'daily_challenge_description.dart';
 import 'equation_engine.dart';
 import 'game_difficulty.dart';
 import 'game_navigation_bar.dart';
 import 'puzzle_bank.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
-  const GameScreen({super.key, required this.difficulty});
+  const GameScreen({super.key, required this.difficulty, this.dailyChallenge});
 
   final GameDifficulty difficulty;
+  final DailyChallengeData? dailyChallenge;
 
   @override
   ConsumerState<GameScreen> createState() => _GameScreenState();
@@ -32,17 +34,25 @@ class _GameScreenState extends ConsumerState<GameScreen>
   late Future<void> _initFuture;
   final List<_PlacedToken> _leftTokens = [];
   final List<_PlacedToken> _rightTokens = [];
-  final List<_OperatorPlacement> _operatorHistory = [];
+  DailyChallengeData? _activeDailyChallenge;
+  bool get _isDailyChallenge =>
+      widget.dailyChallenge != null || _activeDailyChallenge != null;
 
   late GamePuzzle _puzzle;
   Timer? _autoAdvanceTimer;
   Timer? _verifyCooldownTimer;
-  GameDifficulty get _difficulty => widget.difficulty;
+  Timer? _difficultyAnnouncementTimer;
+  GameDifficulty get _difficulty =>
+      _isDailyChallenge ? GameDifficulty.easy : widget.difficulty;
   String? _feedback;
   bool _feedbackIsSuccess = false;
   bool? _lastVerifyWasCorrect;
   bool _isVerifyCoolingDown = false;
   bool _isTransitioningPuzzle = false;
+  bool _showDifficultyAnnouncement = false;
+  int? _announcedDifficultyRank;
+  bool _usedHint = false;
+  bool _didStartInitialization = false;
 
   late final AnimationController _fadeInController;
   late final AnimationController _fadeOutController;
@@ -63,25 +73,82 @@ class _GameScreenState extends ConsumerState<GameScreen>
       duration: const Duration(milliseconds: 240),
       value: 1.0,
     );
+  }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_didStartInitialization) return;
+    _didStartInitialization = true;
     _initFuture = _initializeDeck();
   }
 
   Future<void> _initializeDeck() async {
-    try {
-      final progress = await ref
-          .read(firestoreServiceProvider)
-          .fetchUserProgress();
-      _deck = PuzzleDeck(solvedKeys: progress.solvedKeys);
-    } catch (_) {
-      _deck = PuzzleDeck();
+    final service = ref.read(firestoreServiceProvider);
+    var daily = widget.dailyChallenge;
+
+    if (daily == null &&
+        GoRouterState.of(context).matchedLocation == '/daily-challenge') {
+      daily = await service.fetchDailyChallenge();
     }
+
+    if (daily != null) {
+      _activeDailyChallenge = daily;
+      _puzzle = GamePuzzle(
+        plate: daily.numbers.join(),
+        numbers: daily.numbers,
+        leftNumberCount: daily.leftNumberCount,
+        difficultyRank: 1,
+      );
+      _initializeNumbers();
+      if (mounted) {
+        _announcePuzzleDifficulty();
+        _fadeInController.forward(from: 0.0);
+        await _checkFirstTimeHelp();
+      }
+      return;
+    }
+
+    final selectionConfig = ref.read(solutionSelectionProvider);
+    var solvedKeys = const <String>{};
+    var currentScore = 0;
+
+    try {
+      final progress = await service.fetchUserProgress();
+      solvedKeys = progress.solvedKeys;
+      currentScore = progress.scores[_difficulty] ?? 0;
+    } catch (_) {}
+
+    _deck = await PuzzleDeck.create(
+      difficulty: _difficulty,
+      selectionConfig: selectionConfig,
+      currentScore: currentScore,
+      solvedKeys: solvedKeys,
+    );
+
     _puzzle = _deck.next();
     _initializeNumbers();
     if (mounted) {
+      _announcePuzzleDifficulty();
       _fadeInController.forward(from: 0.0);
       await _checkFirstTimeHelp();
     }
+  }
+
+  void _announcePuzzleDifficulty() {
+    _difficultyAnnouncementTimer?.cancel();
+    if (!mounted) return;
+
+    setState(() {
+      _announcedDifficultyRank =
+          _puzzle.difficultyRank ?? _difficulty.index + 1;
+      _showDifficultyAnnouncement = true;
+    });
+
+    _difficultyAnnouncementTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      setState(() => _showDifficultyAnnouncement = false);
+    });
   }
 
   Future<void> _checkFirstTimeHelp() async {
@@ -109,12 +176,15 @@ class _GameScreenState extends ConsumerState<GameScreen>
       }
       expression.write(token.text);
     }
-
     return expression.toString();
   }
 
   String get _leftExpression => _expressionFor(_leftTokens);
   String get _rightExpression => _expressionFor(_rightTokens);
+
+  bool get _hasAnyOperator =>
+      _leftTokens.any((t) => !t.isNumber) ||
+      _rightTokens.any((t) => !t.isNumber);
 
   void _initializeNumbers() {
     _leftTokens
@@ -131,7 +201,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
             .skip(_puzzle.leftNumberCount)
             .map((number) => _PlacedToken(number.toString(), isNumber: true)),
       );
-    _operatorHistory.clear();
+    _usedHint = false;
   }
 
   void _insertOperator(
@@ -145,19 +215,128 @@ class _GameScreenState extends ConsumerState<GameScreen>
     setState(() {
       final tokens = isLeft ? _leftTokens : _rightTokens;
       tokens.insert(index.clamp(0, tokens.length), token);
-      _operatorHistory.add(_OperatorPlacement(token, isLeft: isLeft));
       _feedback = null;
       _feedbackIsSuccess = false;
     });
   }
 
-  void _removeLastToken() {
-    if (_isTransitioningPuzzle || _operatorHistory.isEmpty) return;
+  void _removeOperatorToken(_PlacedToken token, {required bool isLeft}) {
+    if (_isTransitioningPuzzle || token.isNumber) return;
     _cancelAutoAdvance();
     setState(() {
-      final placement = _operatorHistory.removeLast();
-      (placement.isLeft ? _leftTokens : _rightTokens).remove(placement.token);
+      final tokens = isLeft ? _leftTokens : _rightTokens;
+      tokens.remove(token);
       _feedback = null;
+      _feedbackIsSuccess = false;
+    });
+  }
+
+  /// Separa os tokens de um lado da equação em "gaps" entre os dígitos fixos.
+  List<List<String>> _extractOperatorGaps(List<String> rawTokens) {
+    final gaps = <List<String>>[[]];
+    for (final tok in rawTokens) {
+      if (int.tryParse(tok) != null) {
+        gaps.add([]);
+      } else {
+        gaps.last.add(tok);
+      }
+    }
+    return gaps;
+  }
+
+  /// Reconstrói a lista de _PlacedToken de um lado a partir dos dígitos fixos e dos gaps.
+  void _rebuildSideFromGaps(
+    List<_PlacedToken> targetList,
+    List<int> digits,
+    List<List<String>> gaps,
+  ) {
+    targetList.clear();
+    for (var i = 0; i < digits.length; i++) {
+      for (final op in gaps[i]) {
+        targetList.add(_PlacedToken(op));
+      }
+      targetList.add(_PlacedToken(digits[i].toString(), isNumber: true));
+    }
+    for (final op in gaps[digits.length]) {
+      targetList.add(_PlacedToken(op));
+    }
+  }
+
+  bool get _canUseHint {
+    if (_isDailyChallenge ||
+        _isTransitioningPuzzle ||
+        !_puzzle.hasStoredSolution) {
+      return false;
+    }
+    final currentLeft = _leftTokens.map((t) => t.text).toList();
+    final currentRight = _rightTokens.map((t) => t.text).toList();
+    return !_listEquals(currentLeft, _puzzle.solutionLeft) ||
+        !_listEquals(currentRight, _puzzle.solutionRight);
+  }
+
+  bool _listEquals(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  void _applyHint() {
+    if (!_canUseHint) return;
+    _cancelAutoAdvance();
+
+    final leftDigits = _puzzle.numbers.take(_puzzle.leftNumberCount).toList();
+    final rightDigits = _puzzle.numbers.skip(_puzzle.leftNumberCount).toList();
+
+    final curLeftGaps = _extractOperatorGaps(
+      _leftTokens.map((t) => t.text).toList(),
+    );
+    final expLeftGaps = _extractOperatorGaps(_puzzle.solutionLeft);
+
+    final curRightGaps = _extractOperatorGaps(
+      _rightTokens.map((t) => t.text).toList(),
+    );
+    final expRightGaps = _extractOperatorGaps(_puzzle.solutionRight);
+
+    bool stepSide(List<List<String>> curGaps, List<List<String>> expGaps) {
+      // 1. Se algum gap tem operador divergente, ajusta/remove primeiro
+      for (var g = 0; g < expGaps.length; g++) {
+        final cur = curGaps[g];
+        final exp = expGaps[g];
+        for (var i = 0; i < cur.length; i++) {
+          if (i >= exp.length) {
+            cur.removeAt(i);
+            return true;
+          }
+          if (cur[i] != exp[i]) {
+            cur[i] = exp[i];
+            return true;
+          }
+        }
+      }
+      // 2. Insere o próximo operador faltante da solução oficial
+      for (var g = 0; g < expGaps.length; g++) {
+        final cur = curGaps[g];
+        final exp = expGaps[g];
+        if (cur.length < exp.length) {
+          cur.add(exp[cur.length]);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    setState(() {
+      final changedLeft = stepSide(curLeftGaps, expLeftGaps);
+      if (changedLeft) {
+        _rebuildSideFromGaps(_leftTokens, leftDigits, curLeftGaps);
+      } else if (stepSide(curRightGaps, expRightGaps)) {
+        _rebuildSideFromGaps(_rightTokens, rightDigits, curRightGaps);
+      }
+
+      _usedHint = true;
+      _feedback = _l10n.hintApplied;
       _feedbackIsSuccess = false;
     });
   }
@@ -188,6 +367,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
       _isTransitioningPuzzle = false;
     });
 
+    _announcePuzzleDifficulty();
     _fadeOutController.value = 1.0;
     await _fadeInController.forward(from: 0.0);
   }
@@ -195,16 +375,21 @@ class _GameScreenState extends ConsumerState<GameScreen>
   void _verify() {
     if (_isTransitioningPuzzle || _isVerifyCoolingDown) return;
     _cancelAutoAdvance();
+    final daily = _activeDailyChallenge;
+
     final result = EquationEngine.validate(
       left: _leftExpression,
       right: _rightExpression,
       puzzleNumbers: _puzzle.numbers,
       difficulty: _difficulty,
+      operatorRestrictions: daily?.restrictions,
       l10n: _l10n,
     );
 
     setState(() {
-      _feedback = result.message;
+      _feedback = result.isCorrect && daily != null
+          ? _l10n.dailyChallengeCompleted
+          : result.message;
       _feedbackIsSuccess = result.isCorrect;
       _lastVerifyWasCorrect = result.isCorrect;
       _isVerifyCoolingDown = true;
@@ -216,8 +401,26 @@ class _GameScreenState extends ConsumerState<GameScreen>
         _lastVerifyWasCorrect = null;
       });
     });
+
     if (result.isCorrect) {
       final verifiedPuzzle = _puzzle;
+
+      if (daily != null) {
+        ref
+            .read(firestoreServiceProvider)
+            .recordCompletedDailyChallenge(
+              challenge: daily,
+              expression: '$_leftExpression = $_rightExpression',
+              latex:
+                  result.latex ??
+                  _latexPreview ??
+                  '$_leftExpression = $_rightExpression',
+            )
+            .catchError((_) {});
+        return;
+      }
+
+      final hintUsedInRound = _usedHint;
       _deck.markSolved(verifiedPuzzle.numbers);
 
       ref
@@ -230,6 +433,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                 result.latex ??
                 _latexPreview ??
                 '$_leftExpression = $_rightExpression',
+            usedHint: hintUsedInRound,
           )
           .catchError((_) {
             if (!mounted) return;
@@ -256,6 +460,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
   void dispose() {
     _cancelAutoAdvance();
     _verifyCooldownTimer?.cancel();
+    _difficultyAnnouncementTimer?.cancel();
     _fadeInController.dispose();
     _fadeOutController.dispose();
     super.dispose();
@@ -353,7 +558,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
   }
 
   String? get _latexPreview {
-    if (_operatorHistory.isEmpty) return null;
+    if (!_hasAnyOperator) return null;
     return EquationEngine.tryBuildLatex(
           _leftExpression,
           _rightExpression,
@@ -389,121 +594,270 @@ class _GameScreenState extends ConsumerState<GameScreen>
           ),
         ],
       ),
-      body: FutureBuilder<void>(
-        future: _initFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
-              child: LoadingAnimationWidget.inkDrop(
-                color: colors.primary,
-                size: 46,
-              ),
-            );
-          }
-
-          return LayoutBuilder(
-            builder: (context, constraints) {
-              final isCompactWidth = constraints.maxWidth < 600;
-              final maxContentWidth = constraints.maxWidth > 900
-                  ? 840.0
-                  : 680.0;
-
-              return Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: maxContentWidth),
+      body: Stack(
+        children: [
+          FutureBuilder<void>(
+            future: _initFuture,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                    padding: const EdgeInsets.all(24),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        // METADE SUPERIOR: Quadro + Botões (embaixo no celular, ao lado no desktop)
-                        Expanded(
-                          flex: isCompactWidth ? 54 : 52,
-                          child: isCompactWidth
-                              ? Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Expanded(
-                                      child: FadeTransition(
-                                        opacity: _fadeOutController,
-                                        child: FadeTransition(
-                                          opacity: _fadeInController,
-                                          child: _buildFormulaBoard(
-                                            colors,
-                                            isCompact: true,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    SizedBox(
-                                      height: 52,
-                                      child: _buildEquationActions(
-                                        colors, true
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              : Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Expanded(
-                                      child: FadeTransition(
-                                        opacity: _fadeOutController,
-                                        child: FadeTransition(
-                                          opacity: _fadeInController,
-                                          child: _buildFormulaBoard(
-                                            colors,
-                                            isCompact: false,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    SizedBox(
-                                      width: 84,
-                                      child: _buildEquationActions(
-                                        colors, false
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                        Icon(
+                          Icons.error_outline_rounded,
+                          color: colors.error,
+                          size: 40,
                         ),
-
-                        const SizedBox(height: 10),
-
-                        // METADE INFERIOR: Paleta de Operadores
-                        Expanded(
-                          flex: isCompactWidth ? 46 : 48,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: _buildOperatorPalette(colors),
-                              ),
-                              if (_feedback != null)
-                                Positioned(
-                                  left: 8,
-                                  right: 8,
-                                  bottom: 8,
-                                  child: _buildFeedbackBanner(colors),
-                                ),
-                            ],
+                        const SizedBox(height: 12),
+                        Text(
+                          _l10n.puzzleLoadError,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: colors.onSurface,
+                            fontWeight: FontWeight.w700,
                           ),
+                        ),
+                        const SizedBox(height: 8),
+                        SelectableText(
+                          '${snapshot.error}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: colors.onSurfaceVariant),
                         ),
                       ],
                     ),
                   ),
-                ),
+                );
+              }
+
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Center(
+                  child: LoadingAnimationWidget.inkDrop(
+                    color: colors.primary,
+                    size: 46,
+                  ),
+                );
+              }
+
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final isCompactWidth = constraints.maxWidth < 600;
+                  final maxContentWidth = constraints.maxWidth > 900
+                      ? 840.0
+                      : 680.0;
+
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: maxContentWidth),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_activeDailyChallenge != null)
+                              _buildDailyChallengeBanner(colors),
+                            Expanded(
+                              flex: isCompactWidth ? 54 : 52,
+                              child: isCompactWidth
+                                  ? Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Expanded(
+                                          child: FadeTransition(
+                                            opacity: _fadeOutController,
+                                            child: FadeTransition(
+                                              opacity: _fadeInController,
+                                              child: _buildFormulaBoard(
+                                                colors,
+                                                isCompact: true,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        SizedBox(
+                                          height: 52,
+                                          child: _buildEquationActions(
+                                            colors,
+                                            true,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Expanded(
+                                          child: FadeTransition(
+                                            opacity: _fadeOutController,
+                                            child: FadeTransition(
+                                              opacity: _fadeInController,
+                                              child: _buildFormulaBoard(
+                                                colors,
+                                                isCompact: false,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        SizedBox(
+                                          width: 84,
+                                          child: _buildEquationActions(
+                                            colors,
+                                            false,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                            const SizedBox(height: 10),
+                            Expanded(
+                              flex: isCompactWidth ? 46 : 48,
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: _buildOperatorPalette(colors),
+                                  ),
+                                  if (_feedback != null)
+                                    Positioned(
+                                      left: 8,
+                                      right: 8,
+                                      bottom: 8,
+                                      child: _buildFeedbackBanner(colors),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               );
             },
-          );
-        },
+          ),
+          if (_announcedDifficultyRank != null)
+            Positioned(
+              top: 12,
+              left: 12,
+              right: 12,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: _showDifficultyAnnouncement ? 1 : 0,
+                  duration: const Duration(milliseconds: 300),
+                  child: Center(
+                    child: Material(
+                      elevation: 6,
+                      color: colors.secondaryContainer,
+                      borderRadius: BorderRadius.circular(12),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        child: Text(
+                          _l10n.equationDifficultyAnnouncement(
+                            _announcedDifficultyRank!,
+                          ),
+                          style: TextStyle(
+                            color: colors.onSecondaryContainer,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
       bottomNavigationBar: GameNavigationBar(
         onHelp: _showHelpDialog,
         onSettings: () => showSettingsOverlay(context),
+      ),
+    );
+  }
+
+  Widget _buildDailyChallengeBanner(ColorScheme colors) {
+    final daily = _activeDailyChallenge;
+    if (daily == null) return const SizedBox.shrink();
+
+    final currentCounts = EquationEngine.countOperatorsFromStrings(
+      _leftExpression,
+      _rightExpression,
+    );
+    final description = buildLocalizedDailyChallengeDescription(
+      restrictions: daily.restrictions,
+      localizations: _l10n,
+      fallbackDescription: daily.description,
+      actualCounts: currentCounts,
+    );
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: colors.tertiaryContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (description.isNotEmpty)
+            Text(
+              description,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: colors.onTertiaryContainer,
+              ),
+            ),
+          if (daily.restrictions.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: daily.restrictions.entries.map((entry) {
+                final used = currentCounts[entry.key] ?? 0;
+                final required = entry.value;
+                final satisfied = used == required;
+                final label = _operatorLabel(entry.key);
+                return Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: satisfied
+                        ? Colors.green.withValues(alpha: 0.22)
+                        : colors.surface.withValues(alpha: 0.75),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: satisfied ? Colors.green : colors.outlineVariant,
+                    ),
+                  ),
+                  child: Text(
+                    '$label : $used/$required',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w800,
+                      color: satisfied
+                          ? Colors.green.shade900
+                          : colors.onSurface,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -579,14 +933,12 @@ class _GameScreenState extends ConsumerState<GameScreen>
       Expanded(
         flex: isHorizontal ? 2 : 1,
         child: _buildActionTile(
-          tooltip: _l10n.undoLast,
-          icon: Icons.undo_rounded,
-          label: _l10n.undoLast,
+          tooltip: _l10n.hintTooltip,
+          icon: Icons.lightbulb_outline_rounded,
+          label: _l10n.hintLabel,
           isHorizontal: isHorizontal,
           colors: colors,
-          onPressed: (_isTransitioningPuzzle || _operatorHistory.isEmpty)
-              ? null
-              : _removeLastToken,
+          onPressed: _canUseHint ? _applyHint : null,
         ),
       ),
       SizedBox(width: isHorizontal ? 6 : 0, height: isHorizontal ? 0 : 6),
@@ -604,10 +956,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
     ];
 
     return isHorizontal
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: tiles,
-          )
+        ? Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles)
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: tiles,
@@ -712,7 +1061,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
         padding: EdgeInsets.all(isCompact ? 8 : 10),
         child: Column(
           children: [
-            // Linha superior: [ Lado Esquerdo ] = [ Lado Direito ]
             Expanded(
               flex: 3,
               child: Row(
@@ -748,7 +1096,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
               ),
             ),
             const SizedBox(height: 8),
-            // Linha inferior centralizada dentro do quadro: Caixa LATEX
             Expanded(
               flex: 1,
               child: FractionallySizedBox(
@@ -813,10 +1160,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
           final availableW = constraints.maxWidth;
           final availableH = constraints.maxHeight;
 
-          // Encolhe a largura mínima dos slots vazios conforme entram mais tokens
           final minSlotWidth = (14.0 - tokens.length * 1.2).clamp(6.0, 14.0);
           final baseNumberW = 46.0;
-          final baseOperatorW = 24.0;
+          final baseOperatorW = 26.0;
 
           final tokenWidths = tokens
               .map((token) => token.isNumber ? baseNumberW : baseOperatorW)
@@ -830,12 +1176,12 @@ class _GameScreenState extends ConsumerState<GameScreen>
             availableW - slotCount * minSlotWidth,
           );
 
-          // Mantém escala mínima de 0.62 para nunca esmagar os dígitos
           final rawScale = naturalTokenWidth > availableTokenWidth
               ? availableTokenWidth / naturalTokenWidth
               : 1.0;
-          final tokenScale = rawScale.clamp(0.62, 1.0);
-          final needsScroll = rawScale < 0.62;
+          const minTokenScaleBeforeScroll = 0.75;
+          final tokenScale = rawScale.clamp(minTokenScaleBeforeScroll, 1.0);
+          final needsScroll = rawScale < minTokenScaleBeforeScroll;
 
           final itemHeight = (availableH * 0.78).clamp(36.0, 84.0);
           final numberFontSize = (28.0 * tokenScale).clamp(16.0, 28.0);
@@ -856,42 +1202,56 @@ class _GameScreenState extends ConsumerState<GameScreen>
           for (var i = 0; i < tokens.length; i++) {
             children.add(buildSlot(i));
             final token = tokens[i];
-            children.add(
-              Container(
-                key: token.isNumber
-                    ? ValueKey(
-                        'equation-number-${isLeft ? 'left' : 'right'}-$i',
-                      )
-                    : null,
-                width: tokenWidths[i] * tokenScale,
-                height: itemHeight,
-                padding: token.isNumber
-                    ? EdgeInsets.symmetric(horizontal: 4 * tokenScale)
-                    : EdgeInsets.zero,
-                alignment: Alignment.center,
-                decoration: token.isNumber
-                    ? BoxDecoration(
-                        color: colors.secondaryContainer,
-                        borderRadius: BorderRadius.circular(10 * tokenScale),
-                      )
-                    : null,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    _operatorLabel(token.text),
-                    style: TextStyle(
-                      fontSize: token.isNumber
-                          ? numberFontSize
-                          : operatorFontSize,
-                      fontWeight: token.isNumber
-                          ? FontWeight.w900
-                          : FontWeight.w700,
-                      color: colors.onSurface,
+
+            Widget tokenBox = Container(
+              key: token.isNumber
+                  ? ValueKey('equation-number-${isLeft ? 'left' : 'right'}-$i')
+                  : null,
+              width: tokenWidths[i] * tokenScale,
+              height: itemHeight,
+              padding: token.isNumber
+                  ? EdgeInsets.symmetric(horizontal: 4 * tokenScale)
+                  : EdgeInsets.zero,
+              alignment: Alignment.center,
+              decoration: token.isNumber
+                  ? BoxDecoration(
+                      color: colors.secondaryContainer,
+                      borderRadius: BorderRadius.circular(10 * tokenScale),
+                    )
+                  : BoxDecoration(
+                      color: colors.primaryContainer.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(8 * tokenScale),
                     ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  _operatorLabel(token.text),
+                  style: TextStyle(
+                    fontSize: token.isNumber
+                        ? numberFontSize
+                        : operatorFontSize,
+                    fontWeight: token.isNumber
+                        ? FontWeight.w900
+                        : FontWeight.w700,
+                    color: token.isNumber ? colors.onSurface : colors.primary,
                   ),
                 ),
               ),
             );
+
+            // Toque em um operador inserido remove ele diretamente
+            if (!token.isNumber) {
+              tokenBox = Tooltip(
+                message: _l10n.tapToRemove,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _removeOperatorToken(token, isLeft: isLeft),
+                  child: tokenBox,
+                ),
+              );
+            }
+
+            children.add(tokenBox);
           }
 
           children.add(buildSlot(tokens.length));
@@ -977,9 +1337,6 @@ class _GameScreenState extends ConsumerState<GameScreen>
             final maxW = constraints.maxWidth;
             final maxH = constraints.maxHeight;
 
-            // Calcula o melhor número de colunas/linhas para todos os
-            // operadores caberem simultaneamente sem scroll
-            var bestCols = 1;
             var bestChipW = 48.0;
             var bestChipH = 44.0;
             var bestScore = -1.0;
@@ -992,12 +1349,10 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
               final chipW = rawW.clamp(28.0, 84.0);
               final chipH = rawH.clamp(28.0, 64.0);
-              // Favorece peças maiores com proporção equilibrada
               final minDim = math.min(chipW, chipH);
               final score = minDim + (chipW * chipH) * 0.01;
               if (score > bestScore) {
                 bestScore = score;
-                bestCols = cols;
                 bestChipW = chipW;
                 bestChipH = chipH;
               }
@@ -1068,11 +1423,4 @@ class _PlacedToken {
 
   final String text;
   final bool isNumber;
-}
-
-class _OperatorPlacement {
-  const _OperatorPlacement(this.token, {required this.isLeft});
-
-  final _PlacedToken token;
-  final bool isLeft;
 }

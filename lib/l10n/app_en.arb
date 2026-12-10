@@ -28,7 +28,9 @@
   "historyLoadError": "Could not load history: {error}",
   "@historyLoadError": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "profileHelpText": "Here you can see all equations you have solved in your account.",
@@ -37,13 +39,17 @@
   "selectEquationSide": "Select the {side} side of the equation",
   "@selectEquationSide": {
     "placeholders": {
-      "side": { "type": "String" }
+      "side": {
+        "type": "String"
+      }
     }
   },
   "addOperator": "Add {operator}",
   "@addOperator": {
     "placeholders": {
-      "operator": { "type": "String" }
+      "operator": {
+        "type": "String"
+      }
     }
   },
   "powerOperator": "power",
@@ -53,7 +59,9 @@
   "helloPlayer": "Hello, {name}!",
   "@helloPlayer": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "tapToViewHistory": "Tap here to view your solution history.",
@@ -63,7 +71,9 @@
   "startWithDifficulty": "Start • {difficulty}",
   "@startWithDifficulty": {
     "placeholders": {
-      "difficulty": { "type": "String" }
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "diffEasy": "Easy",
@@ -93,8 +103,12 @@
   "equationMismatch": "The equality does not hold: {left} ≠ {right}.",
   "@equationMismatch": {
     "placeholders": {
-      "left": { "type": "String" },
-      "right": { "type": "String" }
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
     }
   },
   "equationCorrect": "Correct! You found a valid equality.",
@@ -102,8 +116,12 @@
   "operatorNotAllowed": "The operator “{operator}” is not available on {difficulty} level.",
   "@operatorNotAllowed": {
     "placeholders": {
-      "operator": { "type": "String" },
-      "difficulty": { "type": "String" }
+      "operator": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "useProvidedNumbersOnly": "Use only the numbers provided by the challenge.",
@@ -112,7 +130,9 @@
   "unrecognizedChar": "Unrecognized character: “{char}”.",
   "@unrecognizedChar": {
     "placeholders": {
-      "char": { "type": "String" }
+      "char": {
+        "type": "String"
+      }
     }
   },
   "enterMathExpression": "Enter a mathematical expression.",
@@ -123,27 +143,35 @@
   "integerDivisionOnly": "On {difficulty} level, every division must result in an integer.",
   "@integerDivisionOnly": {
     "placeholders": {
-      "difficulty": { "type": "String" }
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "notFiniteResult": "The operation does not produce a finite real number.",
   "unexpectedToken": "Unexpected token: “{token}”.",
   "@unexpectedToken": {
     "placeholders": {
-      "token": { "type": "String" }
+      "token": {
+        "type": "String"
+      }
     }
   },
   "incompleteExpression": "The expression ended before being completed.",
   "expectedNumberOrParen": "Expected a number or “(”, but found “{token}”.",
   "@expectedNumberOrParen": {
     "placeholders": {
-      "token": { "type": "String" }
+      "token": {
+        "type": "String"
+      }
     }
   },
   "expectedToken": "Expected “{expected}”.",
   "@expectedToken": {
     "placeholders": {
-      "expected": { "type": "String" }
+      "expected": {
+        "type": "String"
+      }
     }
   },
   "signOut": "Sign out",
@@ -153,14 +181,140 @@
   "numbersLabel": "Numbers: {numbers}",
   "@numbersLabel": {
     "placeholders": {
-      "numbers": { "type": "String" }
+      "numbers": {
+        "type": "String"
+      }
     }
   },
   "solvedAtLabel": "Solved on {date}",
   "@solvedAtLabel": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
-  "saveSolutionError": "Could not save your score to the cloud. Check your connection."
+  "saveSolutionError": "Could not save your score to the cloud. Check your connection.",
+  "selectLanguage": "Select Language",
+  "whatsNewTitle": "What's New in v0.3",
+  "whatsNewEquationDiffTitle": "Equation Difficulty",
+  "whatsNewEquationDiffDesc": "Choose puzzle difficulty (Advanced and Hard modes do not have this option).",
+  "whatsNewDragDropTitle": "Drag or Tap Operators",
+  "whatsNewDragDropDesc": "You can now drag operators directly into the equation in addition to tapping.",
+  "whatsNewScrollViewTitle": "Scrollable Equation View",
+  "whatsNewScrollViewDesc": "Updated equation display that scrolls horizontally if it gets too wide.",
+  "whatsNewDailyTitle": "Daily Challenge",
+  "whatsNewDailyDesc": "Added a daily challenge with specific operator restrictions.",
+  "gotIt": "Got it!",
+  "hintApplied": "Hint applied! This puzzle will now be worth half points.",
+  "dailyChallengeCompleted": "Daily challenge completed!",
+  "puzzleLoadError": "Could not load the challenge.",
+  "equationDifficultyAnnouncement": "Equation difficulty {rank}",
+  "@equationDifficultyAnnouncement": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "hintTooltip": "Hint (halves the points)",
+  "hintLabel": "Hint",
+  "tapToRemove": "Tap to remove",
+  "plateDifficultyTitle": "Puzzle difficulty ({difficulty})",
+  "@plateDifficultyTitle": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "plateDifficultyDescription": "Choose whether puzzles scale with your score or fix a specific level.",
+  "dynamicSelection": "Default selection (dynamic)",
+  "dynamicSelectionDescription": "Automatically adjusts puzzle difficulty according to your points.",
+  "manualSelection": "Manual selection",
+  "manualSelectionDescription": "Choose exactly which solution level you want to practice.",
+  "continueToGame": "Continue to game",
+  "rankingTop10": "Top 10 ranking",
+  "viewRanking": "View ranking",
+  "rankingTitle": "Top 10 • Ranking",
+  "rankingLoadError": "Could not load ranking: {error}",
+  "@rankingLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingNoScores": "No player has scored in {difficulty} yet.",
+  "@rankingNoScores": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "youLabel": "You",
+  "yourPosition": "Your position: #{rank} ({score} pts)",
+  "@yourPosition": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "noScoreInDifficulty": "You haven't scored in this difficulty yet.",
+  "dailyChallenge": "Daily challenge",
+  "completed": "Completed",
+  "playDailyChallengeAgain": "Play daily challenge again",
+  "playDailyChallenge": "Play daily challenge",
+  "tierEasy": "Easy (Level 1–6)",
+  "tierIntermediate": "Intermediate (Level 7–11)",
+  "tierHard": "Hard (Level 12–15)",
+  "tierVeryHard": "Very hard (Level 16–17)",
+  "tierExtreme": "Extreme (Free challenge)",
+  "playerFallback": "Player",
+  "restrictionOperatorForbidden": "Challenge restriction: \"{operator}\" is not allowed (used {actual} times).",
+  "@restrictionOperatorForbidden": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "restrictionOperatorExact": "Challenge restriction: use exactly {expected} \"{operator}\" (you used {actual}).",
+  "@restrictionOperatorExact": {
+    "placeholders": {
+      "expected": {
+        "type": "int"
+      },
+      "operator": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownUnaryOperator": "Unknown unary operator: {operator}.",
+  "@unknownUnaryOperator": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownBinaryOperator": "Unknown binary operator: {operator}.",
+  "@unknownBinaryOperator": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -5,8 +5,29 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fil.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_jv.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_ml.dart';
+import 'app_localizations_pa.dart';
+import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -67,8 +88,8 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -94,555 +115,858 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fil'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('jv'),
+    Locale('ko'),
+    Locale('ml'),
+    Locale('pa'),
+    Locale('pl'),
     Locale('pt'),
+    Locale('ru'),
+    Locale('ta'),
+    Locale('tr'),
+    Locale('ur'),
+    Locale('vi'),
+    Locale('zh'),
   ];
 
   /// No description provided for @appTitle.
   ///
-  /// In pt, this message translates to:
+  /// In en, this message translates to:
   /// **'Emplak3'**
   String get appTitle;
 
   /// No description provided for @betaVersion.
   ///
-  /// In pt, this message translates to:
-  /// **'Versão beta'**
+  /// In en, this message translates to:
+  /// **'Beta version'**
   String get betaVersion;
 
   /// No description provided for @groupMembersTitle.
   ///
-  /// In pt, this message translates to:
-  /// **'Integrantes do grupo:'**
+  /// In en, this message translates to:
+  /// **'Group members:'**
   String get groupMembersTitle;
 
   /// No description provided for @copyrightNotice.
   ///
-  /// In pt, this message translates to:
-  /// **'Projeto baseado no programa Emplake. Direitos reservados a Walter Alexandre Carnielli.'**
+  /// In en, this message translates to:
+  /// **'Project based on the Emplake program. All rights reserved to Walter Alexandre Carnielli.'**
   String get copyrightNotice;
 
   /// No description provided for @languageLabel.
   ///
-  /// In pt, this message translates to:
-  /// **'Idioma'**
+  /// In en, this message translates to:
+  /// **'Language'**
   String get languageLabel;
 
   /// No description provided for @playerName.
   ///
-  /// In pt, this message translates to:
-  /// **'Jogador'**
+  /// In en, this message translates to:
+  /// **'Player'**
   String get playerName;
 
   /// No description provided for @settingsTitle.
   ///
-  /// In pt, this message translates to:
-  /// **'Configurações'**
+  /// In en, this message translates to:
+  /// **'Settings'**
   String get settingsTitle;
 
   /// No description provided for @close.
   ///
-  /// In pt, this message translates to:
-  /// **'Fechar'**
+  /// In en, this message translates to:
+  /// **'Close'**
   String get close;
 
   /// No description provided for @appearance.
   ///
-  /// In pt, this message translates to:
-  /// **'Aparência'**
+  /// In en, this message translates to:
+  /// **'Appearance'**
   String get appearance;
 
   /// No description provided for @systemTheme.
   ///
-  /// In pt, this message translates to:
-  /// **'Padrão do dispositivo'**
+  /// In en, this message translates to:
+  /// **'Device default'**
   String get systemTheme;
 
   /// No description provided for @lightTheme.
   ///
-  /// In pt, this message translates to:
-  /// **'Claro'**
+  /// In en, this message translates to:
+  /// **'Light'**
   String get lightTheme;
 
   /// No description provided for @darkTheme.
   ///
-  /// In pt, this message translates to:
-  /// **'Escuro'**
+  /// In en, this message translates to:
+  /// **'Dark'**
   String get darkTheme;
 
   /// No description provided for @textSection.
   ///
-  /// In pt, this message translates to:
-  /// **'Texto'**
+  /// In en, this message translates to:
+  /// **'Text'**
   String get textSection;
 
   /// No description provided for @textFont.
   ///
-  /// In pt, this message translates to:
-  /// **'Fonte do texto'**
+  /// In en, this message translates to:
+  /// **'Text font'**
   String get textFont;
 
   /// No description provided for @fontSystem.
   ///
-  /// In pt, this message translates to:
-  /// **'Padrão'**
+  /// In en, this message translates to:
+  /// **'System default'**
   String get fontSystem;
 
   /// No description provided for @fontSansSerif.
   ///
-  /// In pt, this message translates to:
-  /// **'Sem serifa'**
+  /// In en, this message translates to:
+  /// **'Sans serif'**
   String get fontSansSerif;
 
   /// No description provided for @fontSerif.
   ///
-  /// In pt, this message translates to:
-  /// **'Serifada'**
+  /// In en, this message translates to:
+  /// **'Serif'**
   String get fontSerif;
 
   /// No description provided for @fontMonospace.
   ///
-  /// In pt, this message translates to:
-  /// **'Monoespaçada'**
+  /// In en, this message translates to:
+  /// **'Monospace'**
   String get fontMonospace;
 
   /// No description provided for @textSize.
   ///
-  /// In pt, this message translates to:
-  /// **'Tamanho da fonte'**
+  /// In en, this message translates to:
+  /// **'Text size'**
   String get textSize;
 
   /// No description provided for @textExample.
   ///
-  /// In pt, this message translates to:
-  /// **'Exemplo de texto'**
+  /// In en, this message translates to:
+  /// **'Sample text'**
   String get textExample;
 
   /// No description provided for @appColor.
   ///
-  /// In pt, this message translates to:
-  /// **'Cor do aplicativo'**
+  /// In en, this message translates to:
+  /// **'App color'**
   String get appColor;
 
   /// No description provided for @seedColorHint.
   ///
-  /// In pt, this message translates to:
-  /// **'Escolha a cor semente para gerar a paleta do tema.'**
+  /// In en, this message translates to:
+  /// **'Choose a seed color to generate the theme palette.'**
   String get seedColorHint;
 
   /// No description provided for @preview.
   ///
-  /// In pt, this message translates to:
-  /// **'Pré-visualização'**
+  /// In en, this message translates to:
+  /// **'Preview'**
   String get preview;
 
   /// No description provided for @changesImmediate.
   ///
-  /// In pt, this message translates to:
-  /// **'As mudanças são aplicadas imediatamente.'**
+  /// In en, this message translates to:
+  /// **'Changes are applied immediately.'**
   String get changesImmediate;
 
   /// No description provided for @justNow.
   ///
-  /// In pt, this message translates to:
-  /// **'Agora mesmo'**
+  /// In en, this message translates to:
+  /// **'Just now'**
   String get justNow;
 
   /// No description provided for @historyLoadError.
   ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível carregar o histórico: {error}'**
+  /// In en, this message translates to:
+  /// **'Could not load history: {error}'**
   String historyLoadError(String error);
 
   /// No description provided for @profileHelpText.
   ///
-  /// In pt, this message translates to:
-  /// **'Aqui você acompanha todas as equações que já resolveu em sua conta.'**
+  /// In en, this message translates to:
+  /// **'Here you can see all equations you have solved in your account.'**
   String get profileHelpText;
 
   /// No description provided for @leftSide.
   ///
-  /// In pt, this message translates to:
-  /// **'esquerdo'**
+  /// In en, this message translates to:
+  /// **'left'**
   String get leftSide;
 
   /// No description provided for @rightSide.
   ///
-  /// In pt, this message translates to:
-  /// **'direito'**
+  /// In en, this message translates to:
+  /// **'right'**
   String get rightSide;
 
   /// No description provided for @selectEquationSide.
   ///
-  /// In pt, this message translates to:
-  /// **'Selecionar lado {side} da equação'**
+  /// In en, this message translates to:
+  /// **'Select the {side} side of the equation'**
   String selectEquationSide(String side);
 
   /// No description provided for @addOperator.
   ///
-  /// In pt, this message translates to:
-  /// **'Adicionar {operator}'**
+  /// In en, this message translates to:
+  /// **'Add {operator}'**
   String addOperator(String operator);
 
   /// No description provided for @powerOperator.
   ///
-  /// In pt, this message translates to:
-  /// **'potência'**
+  /// In en, this message translates to:
+  /// **'power'**
   String get powerOperator;
 
   /// No description provided for @moduloOperator.
   ///
-  /// In pt, this message translates to:
-  /// **'módulo'**
+  /// In en, this message translates to:
+  /// **'modulo'**
   String get moduloOperator;
 
   /// No description provided for @floorOperator.
   ///
-  /// In pt, this message translates to:
-  /// **'piso'**
+  /// In en, this message translates to:
+  /// **'floor'**
   String get floorOperator;
 
   /// No description provided for @ceilingOperator.
   ///
-  /// In pt, this message translates to:
-  /// **'teto'**
+  /// In en, this message translates to:
+  /// **'ceiling'**
   String get ceilingOperator;
 
   /// No description provided for @helloPlayer.
   ///
-  /// In pt, this message translates to:
-  /// **'Olá, {name}!'**
+  /// In en, this message translates to:
+  /// **'Hello, {name}!'**
   String helloPlayer(String name);
 
   /// No description provided for @tapToViewHistory.
   ///
-  /// In pt, this message translates to:
-  /// **'Toque aqui para ver seu histórico de soluções.'**
+  /// In en, this message translates to:
+  /// **'Tap here to view your solution history.'**
   String get tapToViewHistory;
 
   /// No description provided for @yourScores.
   ///
-  /// In pt, this message translates to:
-  /// **'Suas pontuações'**
+  /// In en, this message translates to:
+  /// **'Your scores'**
   String get yourScores;
 
   /// No description provided for @points.
   ///
-  /// In pt, this message translates to:
-  /// **'pontos'**
+  /// In en, this message translates to:
+  /// **'points'**
   String get points;
 
   /// No description provided for @chooseDifficulty.
   ///
-  /// In pt, this message translates to:
-  /// **'Escolha uma dificuldade'**
+  /// In en, this message translates to:
+  /// **'Choose a difficulty'**
   String get chooseDifficulty;
 
   /// No description provided for @startWithDifficulty.
   ///
-  /// In pt, this message translates to:
-  /// **'Iniciar • {difficulty}'**
+  /// In en, this message translates to:
+  /// **'Start • {difficulty}'**
   String startWithDifficulty(String difficulty);
 
   /// No description provided for @diffEasy.
   ///
-  /// In pt, this message translates to:
-  /// **'Fácil'**
+  /// In en, this message translates to:
+  /// **'Easy'**
   String get diffEasy;
 
   /// No description provided for @diffIntermediate.
   ///
-  /// In pt, this message translates to:
-  /// **'Intermediário'**
+  /// In en, this message translates to:
+  /// **'Intermediate'**
   String get diffIntermediate;
 
   /// No description provided for @diffAdvanced.
   ///
-  /// In pt, this message translates to:
-  /// **'Avançado'**
+  /// In en, this message translates to:
+  /// **'Advanced'**
   String get diffAdvanced;
 
   /// No description provided for @diffHard.
   ///
-  /// In pt, this message translates to:
-  /// **'Difícil'**
+  /// In en, this message translates to:
+  /// **'Hard'**
   String get diffHard;
 
   /// No description provided for @descEasy.
   ///
-  /// In pt, this message translates to:
-  /// **'Todos os operadores disponíveis.'**
+  /// In en, this message translates to:
+  /// **'All operators available.'**
   String get descEasy;
 
   /// No description provided for @descIntermediate.
   ///
-  /// In pt, this message translates to:
-  /// **'Inclui potências, raízes e fatorial.'**
+  /// In en, this message translates to:
+  /// **'Includes powers, roots, and factorial.'**
   String get descIntermediate;
 
   /// No description provided for @descAdvanced.
   ///
-  /// In pt, this message translates to:
-  /// **'Um conjunto menor de operadores.'**
+  /// In en, this message translates to:
+  /// **'A smaller set of operators.'**
   String get descAdvanced;
 
   /// No description provided for @descHard.
   ///
-  /// In pt, this message translates to:
-  /// **'Somente operações básicas.'**
+  /// In en, this message translates to:
+  /// **'Basic operations only.'**
   String get descHard;
 
   /// No description provided for @help.
   ///
-  /// In pt, this message translates to:
-  /// **'Ajuda'**
+  /// In en, this message translates to:
+  /// **'Help'**
   String get help;
 
   /// No description provided for @settings.
   ///
-  /// In pt, this message translates to:
-  /// **'Config.'**
+  /// In en, this message translates to:
+  /// **'Settings'**
   String get settings;
 
   /// No description provided for @understood.
   ///
-  /// In pt, this message translates to:
-  /// **'Entendi'**
+  /// In en, this message translates to:
+  /// **'Got it'**
   String get understood;
 
   /// No description provided for @difficultyHelpText.
   ///
-  /// In pt, this message translates to:
-  /// **'Escolha uma dificuldade e toque em Iniciar para começar um novo desafio. Toque no seu nome no topo para ver seu perfil e o histórico de soluções.'**
+  /// In en, this message translates to:
+  /// **'Choose a difficulty and tap Start to begin a new challenge. Tap your name at the top to view your profile and solution history.'**
   String get difficultyHelpText;
 
   /// No description provided for @backToDifficulties.
   ///
-  /// In pt, this message translates to:
-  /// **'Voltar para dificuldades'**
+  /// In en, this message translates to:
+  /// **'Back to difficulties'**
   String get backToDifficulties;
 
   /// No description provided for @profileAndHistory.
   ///
-  /// In pt, this message translates to:
-  /// **'Perfil e histórico'**
+  /// In en, this message translates to:
+  /// **'Profile & History'**
   String get profileAndHistory;
 
   /// No description provided for @tapToAdd.
   ///
-  /// In pt, this message translates to:
-  /// **'Toque para adicionar'**
+  /// In en, this message translates to:
+  /// **'Tap to add'**
   String get tapToAdd;
 
   /// No description provided for @tapToSelect.
   ///
-  /// In pt, this message translates to:
-  /// **'Toque para selecionar'**
+  /// In en, this message translates to:
+  /// **'Tap to select'**
   String get tapToSelect;
 
   /// No description provided for @verifyEquation.
   ///
-  /// In pt, this message translates to:
-  /// **'Verificar equação'**
+  /// In en, this message translates to:
+  /// **'Verify equation'**
   String get verifyEquation;
 
   /// No description provided for @undoLast.
   ///
-  /// In pt, this message translates to:
-  /// **'Desfazer último elemento'**
+  /// In en, this message translates to:
+  /// **'Undo last item'**
   String get undoLast;
 
   /// No description provided for @skipPuzzle.
   ///
-  /// In pt, this message translates to:
-  /// **'Pular desafio'**
+  /// In en, this message translates to:
+  /// **'Skip challenge'**
   String get skipPuzzle;
 
   /// No description provided for @howToPlay.
   ///
-  /// In pt, this message translates to:
-  /// **'Como jogar'**
+  /// In en, this message translates to:
+  /// **'How to play'**
   String get howToPlay;
 
   /// No description provided for @gameHelpText.
   ///
-  /// In pt, this message translates to:
-  /// **'Os números e o sinal de igualdade já estão posicionados. Arraste os operadores da paleta para os espaços entre os números para montar uma expressão em cada lado.\n\nQuando terminar, toque em Verificar. Os operadores disponíveis variam conforme a dificuldade. Para módulo, use | antes e depois da expressão; para piso e teto, use ⌊…⌋ e ⌈…⌉.'**
+  /// In en, this message translates to:
+  /// **'The numbers and equals sign are already positioned. Drag operators from the palette into the gaps between numbers to build an expression on each side.\n\nWhen finished, tap Verify. Available operators vary by difficulty. For absolute value, use | before and after the expression; for floor and ceiling, use ⌊…⌋ and ⌈…⌉.'**
   String get gameHelpText;
 
   /// No description provided for @latexRepresentation.
   ///
-  /// In pt, this message translates to:
-  /// **'Representação LaTeX'**
+  /// In en, this message translates to:
+  /// **'LaTeX representation'**
   String get latexRepresentation;
 
   /// No description provided for @useAllFourNumbers.
   ///
-  /// In pt, this message translates to:
-  /// **'Use os quatro números antes de verificar a equação.'**
+  /// In en, this message translates to:
+  /// **'Use all four numbers before verifying the equation.'**
   String get useAllFourNumbers;
 
   /// No description provided for @fillBothSides.
   ///
-  /// In pt, this message translates to:
-  /// **'Preencha os dois lados da equação.'**
+  /// In en, this message translates to:
+  /// **'Fill in both sides of the equation.'**
   String get fillBothSides;
 
   /// No description provided for @equationMismatch.
   ///
-  /// In pt, this message translates to:
-  /// **'A igualdade não confere: {left} ≠ {right}.'**
+  /// In en, this message translates to:
+  /// **'The equality does not hold: {left} ≠ {right}.'**
   String equationMismatch(String left, String right);
 
   /// No description provided for @equationCorrect.
   ///
-  /// In pt, this message translates to:
-  /// **'Correto! Você encontrou uma igualdade válida.'**
+  /// In en, this message translates to:
+  /// **'Correct! You found a valid equality.'**
   String get equationCorrect;
 
   /// No description provided for @outOfRange.
   ///
-  /// In pt, this message translates to:
-  /// **'A expressão produz um valor fora do intervalo permitido.'**
+  /// In en, this message translates to:
+  /// **'The expression produces a value outside the allowed range.'**
   String get outOfRange;
 
   /// No description provided for @operatorNotAllowed.
   ///
-  /// In pt, this message translates to:
-  /// **'O operador “{operator}” não está disponível no nível {difficulty}.'**
+  /// In en, this message translates to:
+  /// **'The operator “{operator}” is not available on {difficulty} level.'**
   String operatorNotAllowed(String operator, String difficulty);
 
   /// No description provided for @useProvidedNumbersOnly.
   ///
-  /// In pt, this message translates to:
-  /// **'Use apenas os números fornecidos pelo desafio.'**
+  /// In en, this message translates to:
+  /// **'Use only the numbers provided by the challenge.'**
   String get useProvidedNumbersOnly;
 
   /// No description provided for @useEachNumberOnce.
   ///
-  /// In pt, this message translates to:
-  /// **'Você precisa usar cada um dos quatro números exatamente uma vez.'**
+  /// In en, this message translates to:
+  /// **'You must use each of the four numbers exactly once.'**
   String get useEachNumberOnce;
 
   /// No description provided for @noExtraNumbers.
   ///
-  /// In pt, this message translates to:
-  /// **'Use cada número fornecido exatamente uma vez, sem acrescentar outros números.'**
+  /// In en, this message translates to:
+  /// **'Use each provided number exactly once, without adding other numbers.'**
   String get noExtraNumbers;
 
   /// No description provided for @unrecognizedChar.
   ///
-  /// In pt, this message translates to:
-  /// **'Caractere não reconhecido: “{char}”.'**
+  /// In en, this message translates to:
+  /// **'Unrecognized character: “{char}”.'**
   String unrecognizedChar(String char);
 
   /// No description provided for @enterMathExpression.
   ///
-  /// In pt, this message translates to:
-  /// **'Digite uma expressão matemática.'**
+  /// In en, this message translates to:
+  /// **'Enter a mathematical expression.'**
   String get enterMathExpression;
 
   /// No description provided for @negativeSqrt.
   ///
-  /// In pt, this message translates to:
-  /// **'Não é possível calcular a raiz quadrada real de um número negativo.'**
+  /// In en, this message translates to:
+  /// **'Cannot compute the real square root of a negative number.'**
   String get negativeSqrt;
 
   /// No description provided for @invalidFactorial.
   ///
-  /// In pt, this message translates to:
-  /// **'O fatorial só pode ser aplicado a inteiros não negativos.'**
+  /// In en, this message translates to:
+  /// **'Factorial can only be applied to non-negative integers.'**
   String get invalidFactorial;
 
   /// No description provided for @factorialTooLarge.
   ///
-  /// In pt, this message translates to:
-  /// **'O resultado do fatorial é grande demais para este jogo.'**
+  /// In en, this message translates to:
+  /// **'The factorial result is too large for this game.'**
   String get factorialTooLarge;
 
   /// No description provided for @divisionByZero.
   ///
-  /// In pt, this message translates to:
-  /// **'Não é permitido dividir por zero.'**
+  /// In en, this message translates to:
+  /// **'Division by zero is not allowed.'**
   String get divisionByZero;
 
   /// No description provided for @integerDivisionOnly.
   ///
-  /// In pt, this message translates to:
-  /// **'No nível {difficulty}, toda divisão deve ter resultado inteiro.'**
+  /// In en, this message translates to:
+  /// **'On {difficulty} level, every division must result in an integer.'**
   String integerDivisionOnly(String difficulty);
 
   /// No description provided for @notFiniteResult.
   ///
-  /// In pt, this message translates to:
-  /// **'A operação não produz um número real finito.'**
+  /// In en, this message translates to:
+  /// **'The operation does not produce a finite real number.'**
   String get notFiniteResult;
 
   /// No description provided for @unexpectedToken.
   ///
-  /// In pt, this message translates to:
-  /// **'Token inesperado: “{token}”.'**
+  /// In en, this message translates to:
+  /// **'Unexpected token: “{token}”.'**
   String unexpectedToken(String token);
 
   /// No description provided for @incompleteExpression.
   ///
-  /// In pt, this message translates to:
-  /// **'A expressão terminou antes de ser concluída.'**
+  /// In en, this message translates to:
+  /// **'The expression ended before being completed.'**
   String get incompleteExpression;
 
   /// No description provided for @expectedNumberOrParen.
   ///
-  /// In pt, this message translates to:
-  /// **'Era esperado um número ou “(”, mas foi encontrado “{token}”.'**
+  /// In en, this message translates to:
+  /// **'Expected a number or “(”, but found “{token}”.'**
   String expectedNumberOrParen(String token);
 
   /// No description provided for @expectedToken.
   ///
-  /// In pt, this message translates to:
-  /// **'Era esperado “{expected}”.'**
+  /// In en, this message translates to:
+  /// **'Expected “{expected}”.'**
   String expectedToken(String expected);
 
   /// No description provided for @signOut.
   ///
-  /// In pt, this message translates to:
-  /// **'Sair da conta'**
+  /// In en, this message translates to:
+  /// **'Sign out'**
   String get signOut;
 
   /// No description provided for @solvedSolutions.
   ///
-  /// In pt, this message translates to:
-  /// **'Soluções Resolvidas'**
+  /// In en, this message translates to:
+  /// **'Solved Solutions'**
   String get solvedSolutions;
 
   /// No description provided for @noSolutionsYet.
   ///
-  /// In pt, this message translates to:
-  /// **'Você ainda não resolveu nenhum desafio.'**
+  /// In en, this message translates to:
+  /// **'You haven\'t solved any challenges yet.'**
   String get noSolutionsYet;
 
   /// No description provided for @completePuzzlePrompt.
   ///
-  /// In pt, this message translates to:
-  /// **'Complete uma equação no jogo para registrá-la aqui!'**
+  /// In en, this message translates to:
+  /// **'Complete an equation in the game to record it here!'**
   String get completePuzzlePrompt;
 
   /// No description provided for @numbersLabel.
   ///
-  /// In pt, this message translates to:
-  /// **'Números: {numbers}'**
+  /// In en, this message translates to:
+  /// **'Numbers: {numbers}'**
   String numbersLabel(String numbers);
 
   /// No description provided for @solvedAtLabel.
   ///
-  /// In pt, this message translates to:
-  /// **'Resolvido em {date}'**
+  /// In en, this message translates to:
+  /// **'Solved on {date}'**
   String solvedAtLabel(String date);
 
   /// No description provided for @saveSolutionError.
   ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível salvar sua pontuação na nuvem. Verifique sua conexão.'**
+  /// In en, this message translates to:
+  /// **'Could not save your score to the cloud. Check your connection.'**
   String get saveSolutionError;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New in v0.3'**
+  String get whatsNewTitle;
+
+  /// No description provided for @whatsNewEquationDiffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Equation Difficulty'**
+  String get whatsNewEquationDiffTitle;
+
+  /// No description provided for @whatsNewEquationDiffDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose puzzle difficulty (Advanced and Hard modes do not have this option).'**
+  String get whatsNewEquationDiffDesc;
+
+  /// No description provided for @whatsNewDragDropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag or Tap Operators'**
+  String get whatsNewDragDropTitle;
+
+  /// No description provided for @whatsNewDragDropDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now drag operators directly into the equation in addition to tapping.'**
+  String get whatsNewDragDropDesc;
+
+  /// No description provided for @whatsNewScrollViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrollable Equation View'**
+  String get whatsNewScrollViewTitle;
+
+  /// No description provided for @whatsNewScrollViewDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated equation display that scrolls horizontally if it gets too wide.'**
+  String get whatsNewScrollViewDesc;
+
+  /// No description provided for @whatsNewDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Challenge'**
+  String get whatsNewDailyTitle;
+
+  /// No description provided for @whatsNewDailyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Added a daily challenge with specific operator restrictions.'**
+  String get whatsNewDailyDesc;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it!'**
+  String get gotIt;
+
+  /// No description provided for @hintApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint applied! This puzzle will now be worth half points.'**
+  String get hintApplied;
+
+  /// No description provided for @dailyChallengeCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge completed!'**
+  String get dailyChallengeCompleted;
+
+  /// No description provided for @puzzleLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the challenge.'**
+  String get puzzleLoadError;
+
+  /// No description provided for @equationDifficultyAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Equation difficulty {rank}'**
+  String equationDifficultyAnnouncement(int rank);
+
+  /// No description provided for @hintTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint (halves the points)'**
+  String get hintTooltip;
+
+  /// No description provided for @hintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get hintLabel;
+
+  /// No description provided for @tapToRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to remove'**
+  String get tapToRemove;
+
+  /// No description provided for @plateDifficultyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle difficulty ({difficulty})'**
+  String plateDifficultyTitle(String difficulty);
+
+  /// No description provided for @plateDifficultyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether puzzles scale with your score or fix a specific level.'**
+  String get plateDifficultyDescription;
+
+  /// No description provided for @dynamicSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Default selection (dynamic)'**
+  String get dynamicSelection;
+
+  /// No description provided for @dynamicSelectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically adjusts puzzle difficulty according to your points.'**
+  String get dynamicSelectionDescription;
+
+  /// No description provided for @manualSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual selection'**
+  String get manualSelection;
+
+  /// No description provided for @manualSelectionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose exactly which solution level you want to practice.'**
+  String get manualSelectionDescription;
+
+  /// No description provided for @continueToGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to game'**
+  String get continueToGame;
+
+  /// No description provided for @rankingTop10.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10 ranking'**
+  String get rankingTop10;
+
+  /// No description provided for @viewRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'View ranking'**
+  String get viewRanking;
+
+  /// No description provided for @rankingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 10 • Ranking'**
+  String get rankingTitle;
+
+  /// No description provided for @rankingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load ranking: {error}'**
+  String rankingLoadError(String error);
+
+  /// No description provided for @rankingNoScores.
+  ///
+  /// In en, this message translates to:
+  /// **'No player has scored in {difficulty} yet.'**
+  String rankingNoScores(String difficulty);
+
+  /// No description provided for @youLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get youLabel;
+
+  /// No description provided for @yourPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position: #{rank} ({score} pts)'**
+  String yourPosition(int rank, int score);
+
+  /// No description provided for @noScoreInDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t scored in this difficulty yet.'**
+  String get noScoreInDifficulty;
+
+  /// No description provided for @dailyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get dailyChallenge;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @playDailyChallengeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play daily challenge again'**
+  String get playDailyChallengeAgain;
+
+  /// No description provided for @playDailyChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Play daily challenge'**
+  String get playDailyChallenge;
+
+  /// No description provided for @tierEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy (Level 1–6)'**
+  String get tierEasy;
+
+  /// No description provided for @tierIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate (Level 7–11)'**
+  String get tierIntermediate;
+
+  /// No description provided for @tierHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard (Level 12–15)'**
+  String get tierHard;
+
+  /// No description provided for @tierVeryHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Very hard (Level 16–17)'**
+  String get tierVeryHard;
+
+  /// No description provided for @tierExtreme.
+  ///
+  /// In en, this message translates to:
+  /// **'Extreme (Free challenge)'**
+  String get tierExtreme;
+
+  /// No description provided for @playerFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Player'**
+  String get playerFallback;
+
+  /// No description provided for @restrictionOperatorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge restriction: \"{operator}\" is not allowed (used {actual} times).'**
+  String restrictionOperatorForbidden(String operator, int actual);
+
+  /// No description provided for @restrictionOperatorExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge restriction: use exactly {expected} \"{operator}\" (you used {actual}).'**
+  String restrictionOperatorExact(int expected, String operator, int actual);
+
+  /// No description provided for @unknownUnaryOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown unary operator: {operator}.'**
+  String unknownUnaryOperator(String operator);
+
+  /// No description provided for @unknownBinaryOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown binary operator: {operator}.'**
+  String unknownBinaryOperator(String operator);
 }
 
 class _AppLocalizationsDelegate
@@ -655,8 +979,31 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'en',
+    'es',
+    'fil',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'jv',
+    'ko',
+    'ml',
+    'pa',
+    'pl',
+    'pt',
+    'ru',
+    'ta',
+    'tr',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -665,10 +1012,52 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fil':
+      return AppLocalizationsFil();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'jv':
+      return AppLocalizationsJv();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'ml':
+      return AppLocalizationsMl();
+    case 'pa':
+      return AppLocalizationsPa();
+    case 'pl':
+      return AppLocalizationsPl();
     case 'pt':
       return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

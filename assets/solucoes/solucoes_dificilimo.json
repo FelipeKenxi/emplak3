@@ -1,0 +1,3242 @@
+[
+  {
+    "placa": "0575",
+    "numeros": [
+      0,
+      5,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "0646",
+    "numeros": [
+      0,
+      6,
+      4,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "0686",
+    "numeros": [
+      0,
+      6,
+      8,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "0757",
+    "numeros": [
+      0,
+      7,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "0797",
+    "numeros": [
+      0,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "1646",
+    "numeros": [
+      1,
+      6,
+      4,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "1686",
+    "numeros": [
+      1,
+      6,
+      8,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2225",
+    "numeros": [
+      2,
+      2,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2227",
+    "numeros": [
+      2,
+      2,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2247",
+    "numeros": [
+      2,
+      2,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2252",
+    "numeros": [
+      2,
+      2,
+      5,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2269",
+    "numeros": [
+      2,
+      2,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2272",
+    "numeros": [
+      2,
+      2,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2274",
+    "numeros": [
+      2,
+      2,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2427",
+    "numeros": [
+      2,
+      4,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2472",
+    "numeros": [
+      2,
+      4,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2522",
+    "numeros": [
+      2,
+      5,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2535",
+    "numeros": [
+      2,
+      5,
+      3,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2565",
+    "numeros": [
+      2,
+      5,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2566",
+    "numeros": [
+      2,
+      5,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2575",
+    "numeros": [
+      2,
+      5,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2578",
+    "numeros": [
+      2,
+      5,
+      7,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2587",
+    "numeros": [
+      2,
+      5,
+      8,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2595",
+    "numeros": [
+      2,
+      5,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2606",
+    "numeros": [
+      2,
+      6,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2616",
+    "numeros": [
+      2,
+      6,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2656",
+    "numeros": [
+      2,
+      6,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2665",
+    "numeros": [
+      2,
+      6,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2667",
+    "numeros": [
+      2,
+      6,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2676",
+    "numeros": [
+      2,
+      6,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2677",
+    "numeros": [
+      2,
+      6,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2692",
+    "numeros": [
+      2,
+      6,
+      9,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2707",
+    "numeros": [
+      2,
+      7,
+      0,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2717",
+    "numeros": [
+      2,
+      7,
+      1,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2722",
+    "numeros": [
+      2,
+      7,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2724",
+    "numeros": [
+      2,
+      7,
+      2,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2737",
+    "numeros": [
+      2,
+      7,
+      3,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2742",
+    "numeros": [
+      2,
+      7,
+      4,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2757",
+    "numeros": [
+      2,
+      7,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2767",
+    "numeros": [
+      2,
+      7,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2776",
+    "numeros": [
+      2,
+      7,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2797",
+    "numeros": [
+      2,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2827",
+    "numeros": [
+      2,
+      8,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2857",
+    "numeros": [
+      2,
+      8,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2875",
+    "numeros": [
+      2,
+      8,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2975",
+    "numeros": [
+      2,
+      9,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "2979",
+    "numeros": [
+      2,
+      9,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "3525",
+    "numeros": [
+      3,
+      5,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "3727",
+    "numeros": [
+      3,
+      7,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "3747",
+    "numeros": [
+      3,
+      7,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4227",
+    "numeros": [
+      4,
+      2,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4272",
+    "numeros": [
+      4,
+      2,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4427",
+    "numeros": [
+      4,
+      4,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4575",
+    "numeros": [
+      4,
+      5,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4595",
+    "numeros": [
+      4,
+      5,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4606",
+    "numeros": [
+      4,
+      6,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4616",
+    "numeros": [
+      4,
+      6,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4667",
+    "numeros": [
+      4,
+      6,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4676",
+    "numeros": [
+      4,
+      6,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4677",
+    "numeros": [
+      4,
+      6,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4722",
+    "numeros": [
+      4,
+      7,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4737",
+    "numeros": [
+      4,
+      7,
+      3,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4757",
+    "numeros": [
+      4,
+      7,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4766",
+    "numeros": [
+      4,
+      7,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4767",
+    "numeros": [
+      4,
+      7,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4776",
+    "numeros": [
+      4,
+      7,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "4797",
+    "numeros": [
+      4,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5057",
+    "numeros": [
+      5,
+      0,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5167",
+    "numeros": [
+      5,
+      1,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5222",
+    "numeros": [
+      5,
+      2,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5253",
+    "numeros": [
+      5,
+      2,
+      5,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5257",
+    "numeros": [
+      5,
+      2,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5259",
+    "numeros": [
+      5,
+      2,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5266",
+    "numeros": [
+      5,
+      2,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5275",
+    "numeros": [
+      5,
+      2,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5295",
+    "numeros": [
+      5,
+      2,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5352",
+    "numeros": [
+      5,
+      3,
+      5,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5457",
+    "numeros": [
+      5,
+      4,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5459",
+    "numeros": [
+      5,
+      4,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5475",
+    "numeros": [
+      5,
+      4,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5495",
+    "numeros": [
+      5,
+      4,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5557",
+    "numeros": [
+      5,
+      5,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5568",
+    "numeros": [
+      5,
+      5,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5575",
+    "numeros": [
+      5,
+      5,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5596",
+    "numeros": [
+      5,
+      5,
+      9,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5659",
+    "numeros": [
+      5,
+      6,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5668",
+    "numeros": [
+      5,
+      6,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5672",
+    "numeros": [
+      5,
+      6,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5679",
+    "numeros": [
+      5,
+      6,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5686",
+    "numeros": [
+      5,
+      6,
+      8,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5707",
+    "numeros": [
+      5,
+      7,
+      0,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5725",
+    "numeros": [
+      5,
+      7,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5727",
+    "numeros": [
+      5,
+      7,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5745",
+    "numeros": [
+      5,
+      7,
+      4,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5747",
+    "numeros": [
+      5,
+      7,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5750",
+    "numeros": [
+      5,
+      7,
+      5,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5752",
+    "numeros": [
+      5,
+      7,
+      5,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5754",
+    "numeros": [
+      5,
+      7,
+      5,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5755",
+    "numeros": [
+      5,
+      7,
+      5,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5758",
+    "numeros": [
+      5,
+      7,
+      5,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5760",
+    "numeros": [
+      5,
+      7,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5761",
+    "numeros": [
+      5,
+      7,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5777",
+    "numeros": [
+      5,
+      7,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5787",
+    "numeros": [
+      5,
+      7,
+      8,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5792",
+    "numeros": [
+      5,
+      7,
+      9,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5810",
+    "numeros": [
+      5,
+      8,
+      1,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5811",
+    "numeros": [
+      5,
+      8,
+      1,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5857",
+    "numeros": [
+      5,
+      8,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5865",
+    "numeros": [
+      5,
+      8,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5866",
+    "numeros": [
+      5,
+      8,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5916",
+    "numeros": [
+      5,
+      9,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5925",
+    "numeros": [
+      5,
+      9,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5945",
+    "numeros": [
+      5,
+      9,
+      4,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5952",
+    "numeros": [
+      5,
+      9,
+      5,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5954",
+    "numeros": [
+      5,
+      9,
+      5,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5956",
+    "numeros": [
+      5,
+      9,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5965",
+    "numeros": [
+      5,
+      9,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5967",
+    "numeros": [
+      5,
+      9,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5976",
+    "numeros": [
+      5,
+      9,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "5999",
+    "numeros": [
+      5,
+      9,
+      9,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6059",
+    "numeros": [
+      6,
+      0,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6064",
+    "numeros": [
+      6,
+      0,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6068",
+    "numeros": [
+      6,
+      0,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6079",
+    "numeros": [
+      6,
+      0,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6102",
+    "numeros": [
+      6,
+      1,
+      0,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6109",
+    "numeros": [
+      6,
+      1,
+      0,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6164",
+    "numeros": [
+      6,
+      1,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6168",
+    "numeros": [
+      6,
+      1,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6190",
+    "numeros": [
+      6,
+      1,
+      9,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6191",
+    "numeros": [
+      6,
+      1,
+      9,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6265",
+    "numeros": [
+      6,
+      2,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6267",
+    "numeros": [
+      6,
+      2,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6277",
+    "numeros": [
+      6,
+      2,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6460",
+    "numeros": [
+      6,
+      4,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6461",
+    "numeros": [
+      6,
+      4,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6467",
+    "numeros": [
+      6,
+      4,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6476",
+    "numeros": [
+      6,
+      4,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6477",
+    "numeros": [
+      6,
+      4,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6526",
+    "numeros": [
+      6,
+      5,
+      2,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6559",
+    "numeros": [
+      6,
+      5,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6568",
+    "numeros": [
+      6,
+      5,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6586",
+    "numeros": [
+      6,
+      5,
+      8,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6595",
+    "numeros": [
+      6,
+      5,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6597",
+    "numeros": [
+      6,
+      5,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6647",
+    "numeros": [
+      6,
+      6,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6652",
+    "numeros": [
+      6,
+      6,
+      5,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6658",
+    "numeros": [
+      6,
+      6,
+      5,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6659",
+    "numeros": [
+      6,
+      6,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6669",
+    "numeros": [
+      6,
+      6,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6674",
+    "numeros": [
+      6,
+      6,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6679",
+    "numeros": [
+      6,
+      6,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6685",
+    "numeros": [
+      6,
+      6,
+      8,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6696",
+    "numeros": [
+      6,
+      6,
+      9,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6697",
+    "numeros": [
+      6,
+      6,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6746",
+    "numeros": [
+      6,
+      7,
+      4,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6747",
+    "numeros": [
+      6,
+      7,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6762",
+    "numeros": [
+      6,
+      7,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6764",
+    "numeros": [
+      6,
+      7,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6769",
+    "numeros": [
+      6,
+      7,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6774",
+    "numeros": [
+      6,
+      7,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6779",
+    "numeros": [
+      6,
+      7,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6795",
+    "numeros": [
+      6,
+      7,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6796",
+    "numeros": [
+      6,
+      7,
+      9,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6797",
+    "numeros": [
+      6,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6816",
+    "numeros": [
+      6,
+      8,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6856",
+    "numeros": [
+      6,
+      8,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6860",
+    "numeros": [
+      6,
+      8,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6861",
+    "numeros": [
+      6,
+      8,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6865",
+    "numeros": [
+      6,
+      8,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6966",
+    "numeros": [
+      6,
+      9,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6967",
+    "numeros": [
+      6,
+      9,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6970",
+    "numeros": [
+      6,
+      9,
+      7,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6976",
+    "numeros": [
+      6,
+      9,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "6977",
+    "numeros": [
+      6,
+      9,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7075",
+    "numeros": [
+      7,
+      0,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7079",
+    "numeros": [
+      7,
+      0,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7122",
+    "numeros": [
+      7,
+      1,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7222",
+    "numeros": [
+      7,
+      2,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7224",
+    "numeros": [
+      7,
+      2,
+      2,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7242",
+    "numeros": [
+      7,
+      2,
+      4,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7244",
+    "numeros": [
+      7,
+      2,
+      4,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7257",
+    "numeros": [
+      7,
+      2,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7262",
+    "numeros": [
+      7,
+      2,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7264",
+    "numeros": [
+      7,
+      2,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7273",
+    "numeros": [
+      7,
+      2,
+      7,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7275",
+    "numeros": [
+      7,
+      2,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7276",
+    "numeros": [
+      7,
+      2,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7279",
+    "numeros": [
+      7,
+      2,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7282",
+    "numeros": [
+      7,
+      2,
+      8,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7297",
+    "numeros": [
+      7,
+      2,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7369",
+    "numeros": [
+      7,
+      3,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7371",
+    "numeros": [
+      7,
+      3,
+      7,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7372",
+    "numeros": [
+      7,
+      3,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7374",
+    "numeros": [
+      7,
+      3,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7422",
+    "numeros": [
+      7,
+      4,
+      2,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7466",
+    "numeros": [
+      7,
+      4,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7467",
+    "numeros": [
+      7,
+      4,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7473",
+    "numeros": [
+      7,
+      4,
+      7,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7475",
+    "numeros": [
+      7,
+      4,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7476",
+    "numeros": [
+      7,
+      4,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7479",
+    "numeros": [
+      7,
+      4,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7497",
+    "numeros": [
+      7,
+      4,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7505",
+    "numeros": [
+      7,
+      5,
+      0,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7516",
+    "numeros": [
+      7,
+      5,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7525",
+    "numeros": [
+      7,
+      5,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7527",
+    "numeros": [
+      7,
+      5,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7545",
+    "numeros": [
+      7,
+      5,
+      4,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7555",
+    "numeros": [
+      7,
+      5,
+      5,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7560",
+    "numeros": [
+      7,
+      5,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7561",
+    "numeros": [
+      7,
+      5,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7570",
+    "numeros": [
+      7,
+      5,
+      7,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7572",
+    "numeros": [
+      7,
+      5,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7574",
+    "numeros": [
+      7,
+      5,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7577",
+    "numeros": [
+      7,
+      5,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7578",
+    "numeros": [
+      7,
+      5,
+      7,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7585",
+    "numeros": [
+      7,
+      5,
+      8,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7587",
+    "numeros": [
+      7,
+      5,
+      8,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7626",
+    "numeros": [
+      7,
+      6,
+      2,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7627",
+    "numeros": [
+      7,
+      6,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7646",
+    "numeros": [
+      7,
+      6,
+      4,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7647",
+    "numeros": [
+      7,
+      6,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7659",
+    "numeros": [
+      7,
+      6,
+      5,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7662",
+    "numeros": [
+      7,
+      6,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7664",
+    "numeros": [
+      7,
+      6,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7669",
+    "numeros": [
+      7,
+      6,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7674",
+    "numeros": [
+      7,
+      6,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7679",
+    "numeros": [
+      7,
+      6,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7696",
+    "numeros": [
+      7,
+      6,
+      9,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7697",
+    "numeros": [
+      7,
+      6,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7746",
+    "numeros": [
+      7,
+      7,
+      4,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7757",
+    "numeros": [
+      7,
+      7,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7762",
+    "numeros": [
+      7,
+      7,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7764",
+    "numeros": [
+      7,
+      7,
+      6,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7769",
+    "numeros": [
+      7,
+      7,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7775",
+    "numeros": [
+      7,
+      7,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7779",
+    "numeros": [
+      7,
+      7,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7796",
+    "numeros": [
+      7,
+      7,
+      9,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7797",
+    "numeros": [
+      7,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7857",
+    "numeros": [
+      7,
+      8,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7875",
+    "numeros": [
+      7,
+      8,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7879",
+    "numeros": [
+      7,
+      8,
+      7,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7916",
+    "numeros": [
+      7,
+      9,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7927",
+    "numeros": [
+      7,
+      9,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7929",
+    "numeros": [
+      7,
+      9,
+      2,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7938",
+    "numeros": [
+      7,
+      9,
+      3,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7947",
+    "numeros": [
+      7,
+      9,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7956",
+    "numeros": [
+      7,
+      9,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7965",
+    "numeros": [
+      7,
+      9,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7966",
+    "numeros": [
+      7,
+      9,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7967",
+    "numeros": [
+      7,
+      9,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7969",
+    "numeros": [
+      7,
+      9,
+      6,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7970",
+    "numeros": [
+      7,
+      9,
+      7,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7971",
+    "numeros": [
+      7,
+      9,
+      7,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7972",
+    "numeros": [
+      7,
+      9,
+      7,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7973",
+    "numeros": [
+      7,
+      9,
+      7,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7974",
+    "numeros": [
+      7,
+      9,
+      7,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7976",
+    "numeros": [
+      7,
+      9,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7977",
+    "numeros": [
+      7,
+      9,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7978",
+    "numeros": [
+      7,
+      9,
+      7,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7980",
+    "numeros": [
+      7,
+      9,
+      8,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7981",
+    "numeros": [
+      7,
+      9,
+      8,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7983",
+    "numeros": [
+      7,
+      9,
+      8,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7985",
+    "numeros": [
+      7,
+      9,
+      8,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7989",
+    "numeros": [
+      7,
+      9,
+      8,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7992",
+    "numeros": [
+      7,
+      9,
+      9,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7993",
+    "numeros": [
+      7,
+      9,
+      9,
+      3
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7994",
+    "numeros": [
+      7,
+      9,
+      9,
+      4
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7995",
+    "numeros": [
+      7,
+      9,
+      9,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "7999",
+    "numeros": [
+      7,
+      9,
+      9,
+      9
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8565",
+    "numeros": [
+      8,
+      5,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8566",
+    "numeros": [
+      8,
+      5,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8575",
+    "numeros": [
+      8,
+      5,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8606",
+    "numeros": [
+      8,
+      6,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8616",
+    "numeros": [
+      8,
+      6,
+      1,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8655",
+    "numeros": [
+      8,
+      6,
+      5,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8656",
+    "numeros": [
+      8,
+      6,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8665",
+    "numeros": [
+      8,
+      6,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8757",
+    "numeros": [
+      8,
+      7,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8797",
+    "numeros": [
+      8,
+      7,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8857",
+    "numeros": [
+      8,
+      8,
+      5,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "8975",
+    "numeros": [
+      8,
+      9,
+      7,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9106",
+    "numeros": [
+      9,
+      1,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9160",
+    "numeros": [
+      9,
+      1,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9161",
+    "numeros": [
+      9,
+      1,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9165",
+    "numeros": [
+      9,
+      1,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9166",
+    "numeros": [
+      9,
+      1,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9167",
+    "numeros": [
+      9,
+      1,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9262",
+    "numeros": [
+      9,
+      2,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9286",
+    "numeros": [
+      9,
+      2,
+      8,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9297",
+    "numeros": [
+      9,
+      2,
+      9,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9506",
+    "numeros": [
+      9,
+      5,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9525",
+    "numeros": [
+      9,
+      5,
+      2,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9545",
+    "numeros": [
+      9,
+      5,
+      4,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9556",
+    "numeros": [
+      9,
+      5,
+      5,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9560",
+    "numeros": [
+      9,
+      5,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9561",
+    "numeros": [
+      9,
+      5,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9565",
+    "numeros": [
+      9,
+      5,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9566",
+    "numeros": [
+      9,
+      5,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9567",
+    "numeros": [
+      9,
+      5,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9592",
+    "numeros": [
+      9,
+      5,
+      9,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9610",
+    "numeros": [
+      9,
+      6,
+      1,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9655",
+    "numeros": [
+      9,
+      6,
+      5,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9665",
+    "numeros": [
+      9,
+      6,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9666",
+    "numeros": [
+      9,
+      6,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9667",
+    "numeros": [
+      9,
+      6,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9670",
+    "numeros": [
+      9,
+      6,
+      7,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9676",
+    "numeros": [
+      9,
+      6,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9677",
+    "numeros": [
+      9,
+      6,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9706",
+    "numeros": [
+      9,
+      7,
+      0,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9707",
+    "numeros": [
+      9,
+      7,
+      0,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9727",
+    "numeros": [
+      9,
+      7,
+      2,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9747",
+    "numeros": [
+      9,
+      7,
+      4,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9760",
+    "numeros": [
+      9,
+      7,
+      6,
+      0
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9761",
+    "numeros": [
+      9,
+      7,
+      6,
+      1
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9765",
+    "numeros": [
+      9,
+      7,
+      6,
+      5
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9766",
+    "numeros": [
+      9,
+      7,
+      6,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9767",
+    "numeros": [
+      9,
+      7,
+      6,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9776",
+    "numeros": [
+      9,
+      7,
+      7,
+      6
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9777",
+    "numeros": [
+      9,
+      7,
+      7,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9787",
+    "numeros": [
+      9,
+      7,
+      8,
+      7
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9792",
+    "numeros": [
+      9,
+      7,
+      9,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9862",
+    "numeros": [
+      9,
+      8,
+      6,
+      2
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9868",
+    "numeros": [
+      9,
+      8,
+      6,
+      8
+    ],
+    "dificuldade": null
+  },
+  {
+    "placa": "9886",
+    "numeros": [
+      9,
+      8,
+      8,
+      6
+    ],
+    "dificuldade": null
+  }
+]

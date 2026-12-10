@@ -19,6 +19,7 @@ import 'profile/profile_screen.dart';
 import 'providers/locale_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/route_persistence_service.dart';
+import 'services/firestore_service.dart';
 
 class _AuthStateListenable extends ChangeNotifier {
   _AuthStateListenable() {
@@ -40,8 +41,9 @@ final _authListenable = _AuthStateListenable();
 
 GoRouter _createRouter(RoutePersistenceService routePersistence) {
   final isInitiallyLoggedIn = FirebaseAuth.instance.currentUser != null;
-  final initialRoute =
-      isInitiallyLoggedIn ? routePersistence.getSavedRoute() : '/login';
+  final initialRoute = isInitiallyLoggedIn
+      ? routePersistence.getSavedRoute()
+      : '/login';
 
   final router = GoRouter(
     initialLocation: initialRoute,
@@ -59,10 +61,7 @@ GoRouter _createRouter(RoutePersistenceService routePersistence) {
       return null;
     },
     routes: [
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/difficulty',
         builder: (context, state) => const DifficultyScreen(),
@@ -82,6 +81,16 @@ GoRouter _createRouter(RoutePersistenceService routePersistence) {
           );
 
           return GameScreen(difficulty: difficulty);
+        },
+      ),
+      GoRoute(
+        path: '/daily-challenge',
+        builder: (context, state) {
+          final challenge = state.extra as DailyChallengeData?;
+          return GameScreen(
+            difficulty: GameDifficulty.easy,
+            dailyChallenge: challenge,
+          );
         },
       ),
     ],
@@ -112,11 +121,7 @@ Future<void> main() async {
   final routePersistence = await RoutePersistenceService.create();
   final router = _createRouter(routePersistence);
 
-  runApp(
-    ProviderScope(
-      child: EmplakeApp(router: router),
-    ),
-  );
+  runApp(ProviderScope(child: EmplakeApp(router: router)));
 }
 
 class EmplakeApp extends ConsumerWidget {
@@ -130,7 +135,7 @@ class EmplakeApp extends ConsumerWidget {
     final currentLocale = ref.watch(localeProvider);
 
     return MaterialApp.router(
-      title: 'Emplak3',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       locale: currentLocale,

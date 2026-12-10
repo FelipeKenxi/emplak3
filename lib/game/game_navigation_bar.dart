@@ -53,20 +53,10 @@ class _GameNavigationBarState extends State<GameNavigationBar> {
           child: Row(
             children: [
               Expanded(
-                child: _item(
-                  Icons.help_outline_rounded,
-                  l10n.help,
-                  0,
-                  colors,
-                ),
+                child: _item(Icons.help_outline_rounded, l10n.help, 0, colors),
               ),
               Expanded(
-                child: _item(
-                  Icons.settings_outlined,
-                  l10n.settings,
-                  1,
-                  colors,
-                ),
+                child: _item(Icons.settings_outlined, l10n.settings, 1, colors),
               ),
             ],
           ),

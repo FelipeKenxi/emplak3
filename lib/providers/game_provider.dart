@@ -1,4 +1,3 @@
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../game/game_difficulty.dart';
@@ -14,5 +13,5 @@ class SelectedDifficultyNotifier extends Notifier<GameDifficulty> {
 
 final selectedDifficultyProvider =
     NotifierProvider<SelectedDifficultyNotifier, GameDifficulty>(
-  SelectedDifficultyNotifier.new,
-);
+      SelectedDifficultyNotifier.new,
+    );

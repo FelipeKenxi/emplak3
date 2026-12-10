@@ -326,4 +326,172 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get saveSolutionError =>
       'Could not save your score to the cloud. Check your connection.';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get whatsNewTitle => 'What\'s New in v0.3';
+
+  @override
+  String get whatsNewEquationDiffTitle => 'Equation Difficulty';
+
+  @override
+  String get whatsNewEquationDiffDesc =>
+      'Choose puzzle difficulty (Advanced and Hard modes do not have this option).';
+
+  @override
+  String get whatsNewDragDropTitle => 'Drag or Tap Operators';
+
+  @override
+  String get whatsNewDragDropDesc =>
+      'You can now drag operators directly into the equation in addition to tapping.';
+
+  @override
+  String get whatsNewScrollViewTitle => 'Scrollable Equation View';
+
+  @override
+  String get whatsNewScrollViewDesc =>
+      'Updated equation display that scrolls horizontally if it gets too wide.';
+
+  @override
+  String get whatsNewDailyTitle => 'Daily Challenge';
+
+  @override
+  String get whatsNewDailyDesc =>
+      'Added a daily challenge with specific operator restrictions.';
+
+  @override
+  String get gotIt => 'Got it!';
+
+  @override
+  String get hintApplied =>
+      'Hint applied! This puzzle will now be worth half points.';
+
+  @override
+  String get dailyChallengeCompleted => 'Daily challenge completed!';
+
+  @override
+  String get puzzleLoadError => 'Could not load the challenge.';
+
+  @override
+  String equationDifficultyAnnouncement(int rank) {
+    return 'Equation difficulty $rank';
+  }
+
+  @override
+  String get hintTooltip => 'Hint (halves the points)';
+
+  @override
+  String get hintLabel => 'Hint';
+
+  @override
+  String get tapToRemove => 'Tap to remove';
+
+  @override
+  String plateDifficultyTitle(String difficulty) {
+    return 'Puzzle difficulty ($difficulty)';
+  }
+
+  @override
+  String get plateDifficultyDescription =>
+      'Choose whether puzzles scale with your score or fix a specific level.';
+
+  @override
+  String get dynamicSelection => 'Default selection (dynamic)';
+
+  @override
+  String get dynamicSelectionDescription =>
+      'Automatically adjusts puzzle difficulty according to your points.';
+
+  @override
+  String get manualSelection => 'Manual selection';
+
+  @override
+  String get manualSelectionDescription =>
+      'Choose exactly which solution level you want to practice.';
+
+  @override
+  String get continueToGame => 'Continue to game';
+
+  @override
+  String get rankingTop10 => 'Top 10 ranking';
+
+  @override
+  String get viewRanking => 'View ranking';
+
+  @override
+  String get rankingTitle => 'Top 10 • Ranking';
+
+  @override
+  String rankingLoadError(String error) {
+    return 'Could not load ranking: $error';
+  }
+
+  @override
+  String rankingNoScores(String difficulty) {
+    return 'No player has scored in $difficulty yet.';
+  }
+
+  @override
+  String get youLabel => 'You';
+
+  @override
+  String yourPosition(int rank, int score) {
+    return 'Your position: #$rank ($score pts)';
+  }
+
+  @override
+  String get noScoreInDifficulty =>
+      'You haven\'t scored in this difficulty yet.';
+
+  @override
+  String get dailyChallenge => 'Daily challenge';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get playDailyChallengeAgain => 'Play daily challenge again';
+
+  @override
+  String get playDailyChallenge => 'Play daily challenge';
+
+  @override
+  String get tierEasy => 'Easy (Level 1–6)';
+
+  @override
+  String get tierIntermediate => 'Intermediate (Level 7–11)';
+
+  @override
+  String get tierHard => 'Hard (Level 12–15)';
+
+  @override
+  String get tierVeryHard => 'Very hard (Level 16–17)';
+
+  @override
+  String get tierExtreme => 'Extreme (Free challenge)';
+
+  @override
+  String get playerFallback => 'Player';
+
+  @override
+  String restrictionOperatorForbidden(String operator, int actual) {
+    return 'Challenge restriction: \"$operator\" is not allowed (used $actual times).';
+  }
+
+  @override
+  String restrictionOperatorExact(int expected, String operator, int actual) {
+    return 'Challenge restriction: use exactly $expected \"$operator\" (you used $actual).';
+  }
+
+  @override
+  String unknownUnaryOperator(String operator) {
+    return 'Unknown unary operator: $operator.';
+  }
+
+  @override
+  String unknownBinaryOperator(String operator) {
+    return 'Unknown binary operator: $operator.';
+  }
 }

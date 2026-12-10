@@ -28,7 +28,9 @@
   "historyLoadError": "Não foi possível carregar o histórico: {error}",
   "@historyLoadError": {
     "placeholders": {
-      "error": { "type": "String" }
+      "error": {
+        "type": "String"
+      }
     }
   },
   "profileHelpText": "Aqui você acompanha todas as equações que já resolveu em sua conta.",
@@ -37,13 +39,17 @@
   "selectEquationSide": "Selecionar lado {side} da equação",
   "@selectEquationSide": {
     "placeholders": {
-      "side": { "type": "String" }
+      "side": {
+        "type": "String"
+      }
     }
   },
   "addOperator": "Adicionar {operator}",
   "@addOperator": {
     "placeholders": {
-      "operator": { "type": "String" }
+      "operator": {
+        "type": "String"
+      }
     }
   },
   "powerOperator": "potência",
@@ -53,7 +59,9 @@
   "helloPlayer": "Olá, {name}!",
   "@helloPlayer": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "tapToViewHistory": "Toque aqui para ver seu histórico de soluções.",
@@ -63,7 +71,9 @@
   "startWithDifficulty": "Iniciar • {difficulty}",
   "@startWithDifficulty": {
     "placeholders": {
-      "difficulty": { "type": "String" }
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "diffEasy": "Fácil",
@@ -93,8 +103,12 @@
   "equationMismatch": "A igualdade não confere: {left} ≠ {right}.",
   "@equationMismatch": {
     "placeholders": {
-      "left": { "type": "String" },
-      "right": { "type": "String" }
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
     }
   },
   "equationCorrect": "Correto! Você encontrou uma igualdade válida.",
@@ -102,8 +116,12 @@
   "operatorNotAllowed": "O operador “{operator}” não está disponível no nível {difficulty}.",
   "@operatorNotAllowed": {
     "placeholders": {
-      "operator": { "type": "String" },
-      "difficulty": { "type": "String" }
+      "operator": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "useProvidedNumbersOnly": "Use apenas os números fornecidos pelo desafio.",
@@ -112,7 +130,9 @@
   "unrecognizedChar": "Caractere não reconhecido: “{char}”.",
   "@unrecognizedChar": {
     "placeholders": {
-      "char": { "type": "String" }
+      "char": {
+        "type": "String"
+      }
     }
   },
   "enterMathExpression": "Digite uma expressão matemática.",
@@ -123,27 +143,35 @@
   "integerDivisionOnly": "No nível {difficulty}, toda divisão deve ter resultado inteiro.",
   "@integerDivisionOnly": {
     "placeholders": {
-      "difficulty": { "type": "String" }
+      "difficulty": {
+        "type": "String"
+      }
     }
   },
   "notFiniteResult": "A operação não produz um número real finito.",
   "unexpectedToken": "Token inesperado: “{token}”.",
   "@unexpectedToken": {
     "placeholders": {
-      "token": { "type": "String" }
+      "token": {
+        "type": "String"
+      }
     }
   },
   "incompleteExpression": "A expressão terminou antes de ser concluída.",
   "expectedNumberOrParen": "Era esperado um número ou “(”, mas foi encontrado “{token}”.",
   "@expectedNumberOrParen": {
     "placeholders": {
-      "token": { "type": "String" }
+      "token": {
+        "type": "String"
+      }
     }
   },
   "expectedToken": "Era esperado “{expected}”.",
   "@expectedToken": {
     "placeholders": {
-      "expected": { "type": "String" }
+      "expected": {
+        "type": "String"
+      }
     }
   },
   "signOut": "Sair da conta",
@@ -153,14 +181,140 @@
   "numbersLabel": "Números: {numbers}",
   "@numbersLabel": {
     "placeholders": {
-      "numbers": { "type": "String" }
+      "numbers": {
+        "type": "String"
+      }
     }
   },
   "solvedAtLabel": "Resolvido em {date}",
   "@solvedAtLabel": {
     "placeholders": {
-      "date": { "type": "String" }
+      "date": {
+        "type": "String"
+      }
     }
   },
-  "saveSolutionError": "Não foi possível salvar sua pontuação na nuvem. Verifique sua conexão."
+  "saveSolutionError": "Não foi possível salvar sua pontuação na nuvem. Verifique sua conexão.",
+  "selectLanguage": "Selecionar idioma",
+  "whatsNewTitle": "Novidades da v0.3",
+  "whatsNewEquationDiffTitle": "Dificuldade da equação",
+  "whatsNewEquationDiffDesc": "Escolha a dificuldade das placas (os modos Avançado e Difícil não têm esta opção).",
+  "whatsNewDragDropTitle": "Arraste ou toque nos operadores",
+  "whatsNewDragDropDesc": "Agora você pode arrastar operadores diretamente para a equação, além de tocar.",
+  "whatsNewScrollViewTitle": "Visualização rolável da equação",
+  "whatsNewScrollViewDesc": "Exibição atualizada da equação que rola horizontalmente quando fica muito larga.",
+  "whatsNewDailyTitle": "Desafio diário",
+  "whatsNewDailyDesc": "Adicionado um desafio diário com restrições específicas de operadores.",
+  "gotIt": "Entendi!",
+  "hintApplied": "Dica aplicada! A pontuação desta placa valerá metade.",
+  "dailyChallengeCompleted": "Desafio diário concluído!",
+  "puzzleLoadError": "Não foi possível carregar o desafio.",
+  "equationDifficultyAnnouncement": "Dificuldade da equação {rank}",
+  "@equationDifficultyAnnouncement": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "hintTooltip": "Dica (reduz pontuação pela metade)",
+  "hintLabel": "Dica",
+  "tapToRemove": "Toque para remover",
+  "plateDifficultyTitle": "Dificuldade das placas ({difficulty})",
+  "@plateDifficultyTitle": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "plateDifficultyDescription": "Escolha se as placas devem escalar com sua pontuação ou se prefere fixar uma faixa.",
+  "dynamicSelection": "Seleção padrão (dinâmica)",
+  "dynamicSelectionDescription": "Ajusta a dificuldade das soluções automaticamente conforme seus pontos.",
+  "manualSelection": "Seleção manual",
+  "manualSelectionDescription": "Escolha exatamente qual nível de solução deseja praticar.",
+  "continueToGame": "Continuar para o jogo",
+  "rankingTop10": "Ranking Top 10",
+  "viewRanking": "Ver ranking",
+  "rankingTitle": "Top 10 • Ranking",
+  "rankingLoadError": "Erro ao carregar ranking: {error}",
+  "@rankingLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingNoScores": "Nenhum jogador pontuou em {difficulty} ainda.",
+  "@rankingNoScores": {
+    "placeholders": {
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "youLabel": "Você",
+  "yourPosition": "Sua posição: #{rank} ({score} pts)",
+  "@yourPosition": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "noScoreInDifficulty": "Você ainda não pontuou nesta dificuldade.",
+  "dailyChallenge": "Desafio diário",
+  "completed": "Concluído",
+  "playDailyChallengeAgain": "Jogar desafio diário novamente",
+  "playDailyChallenge": "Jogar desafio diário",
+  "tierEasy": "Fácil (Nível 1–6)",
+  "tierIntermediate": "Intermediário (Nível 7–11)",
+  "tierHard": "Difícil (Nível 12–15)",
+  "tierVeryHard": "Muito difícil (Nível 16–17)",
+  "tierExtreme": "Dificílimo (Desafio livre)",
+  "playerFallback": "Jogador",
+  "restrictionOperatorForbidden": "Restrição do desafio: não é permitido usar \"{operator}\" (usado {actual} vez(es)).",
+  "@restrictionOperatorForbidden": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "restrictionOperatorExact": "Restrição do desafio: use exatamente {expected} \"{operator}\" (você usou {actual}).",
+  "@restrictionOperatorExact": {
+    "placeholders": {
+      "expected": {
+        "type": "int"
+      },
+      "operator": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownUnaryOperator": "Operador unário desconhecido: {operator}.",
+  "@unknownUnaryOperator": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownBinaryOperator": "Operador binário desconhecido: {operator}.",
+  "@unknownBinaryOperator": {
+    "placeholders": {
+      "operator": {
+        "type": "String"
+      }
+    }
+  }
 }
