@@ -1,17 +1,8 @@
 # emplake
 
-A new Flutter project.
+Projeto de atividade em Desenvolvimento em dispositivos móveis
 
-## Getting Started
+## Descrição
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Este trabalho consiste na engenharia reversa do aplicativo Emplake disponível em https://www.cyan-lang.org/emplake/
+Direitos autorais reservados ao professor Walter Alexandre Carnielli.
